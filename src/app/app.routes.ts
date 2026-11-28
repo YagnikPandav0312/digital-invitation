@@ -1,15 +1,15 @@
 import { Routes } from '@angular/router';
-import { Main } from './layout/main/main';
-import { Layout } from './pages/layout/layout';
+import { Layout } from './layout/layout';
+import { Main } from './pages/main/main';
 
 export const routes: Routes = [
     {
         path: '',
-        component: Main,
+        component: Layout,
         children: [
             {
                 path: '',
-                component: Layout
+                component: Main
             }
         ]
     }

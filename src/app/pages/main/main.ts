@@ -17,10 +17,10 @@ import {
 @Component({
   imports: [],
   selector: 'app-layout',
-  styleUrl: './layout.scss',
-  templateUrl: './layout.html',
+  styleUrl: './main.scss',
+  templateUrl: './main.html',
 })
-export class Layout {
+export class Main {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
