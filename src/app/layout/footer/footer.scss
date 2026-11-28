@@ -1,0 +1,41 @@
+.site-footer {
+  background: linear-gradient(180deg, #250b18 0%, #16070f 100%);
+  color: #e5dce1;
+  font-size: 14px;
+  border-top: 1px solid rgba(212, 160, 67, 0.25);
+}
+
+.brand-mark {
+  width: 40px;
+  height: 30px;
+}
+
+.brand-script {
+  font-size: 30px;
+  color: #e5b95c;
+  margin-left: -2px;
+  line-height: 0.9;
+}
+
+.footer-about {
+  color: #bfa9b4;
+  max-width: 340px;
+}
+
+.footer-heading {
+  color: #f3d08a;
+  letter-spacing: 0.07em;
+}
+
+.footer-links a {
+  color: #d6c5ce;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: #f3d08a;
+  }
+}
+
+.footer-bottom {
+  color: #9e8794;
+}

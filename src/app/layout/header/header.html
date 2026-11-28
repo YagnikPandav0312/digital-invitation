@@ -1,231 +1,142 @@
-<header class="site-header">
-  <div class="header-container">
+<header class="site-header sticky-top w-100 border-bottom">
+  <div class="container d-flex align-items-center justify-content-between gap-3 header-inner">
     <!-- Brand Logo -->
-    <a class="brand-logo" routerLink="/" aria-label="MyPrachar Invitation Home" (click)="closeAllMenus()">
-      <svg
-        class="brand-mark"
-        viewBox="0 0 64 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <!-- Stylized orange megaphone / M emblem -->
-        <path
-          d="M11 6L24 14.5L22 39L5 34.5L11 6Z"
-          fill="#F46B0A"
-        />
-        <path
-          d="M24 14.5L47 21L41 37L23.5 34.5L24 14.5Z"
-          fill="#F46B0A"
-        />
-        <!-- Megaphone stand / handle -->
-        <path
-          d="M27.5 34.5L35 35.5L39 43.5C39.6 44.7 38.7 46 37.3 46H34.5C33.6 46 32.8 45.5 32.4 44.7L27.5 34.5Z"
-          fill="#18181B"
-        />
+    <a class="d-inline-flex align-items-center gap-2 text-decoration-none flex-shrink-0 user-select-none"
+      routerLink="/" aria-label="MyPrachar Invitation Home" (click)="closeAllMenus()">
+      <svg class="brand-mark d-block" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M11 6L24 14.5L22 39L5 34.5L11 6Z" fill="#9D174D" />
+        <path d="M24 14.5L47 21L41 37L23.5 34.5L24 14.5Z" fill="#D4A043" />
+        <path d="M27.5 34.5L35 35.5L39 43.5C39.6 44.7 38.7 46 37.3 46H34.5C33.6 46 32.8 45.5 32.4 44.7L27.5 34.5Z"
+          fill="#18181B" />
         <circle cx="43.5" cy="29.5" r="4.5" fill="#18181B" />
-        <!-- Registered trademark symbol -->
-        <text
-          x="50"
-          y="16"
-          fill="#18181B"
-          font-family="Inter, Arial, sans-serif"
-          font-size="11"
-          font-weight="700"
-        >
-          ®
-        </text>
       </svg>
 
-      <span class="brand-wordmark">
-        <span class="brand-primary">MyPrachar</span><span class="brand-script">Invitation</span>
+      <span class="d-inline-flex align-items-baseline lh-1">
+        <span class="font-display fs-4 fw-bold text-dark">Digital</span><span class="font-script brand-script">Invitation</span>
       </span>
     </a>
 
     <!-- Desktop Navigation & CTA -->
-    <div class="header-right">
-      <nav class="main-nav" aria-label="Primary Navigation">
-        <ul class="nav-list">
+    <div class="d-none d-lg-flex align-items-center gap-4">
+      <nav aria-label="Primary Navigation">
+        <ul class="d-flex align-items-center gap-4 list-unstyled m-0 p-0">
           @for (item of navItems; track item.slug) {
-            <li class="nav-item">
-              <a
-                class="nav-link"
-                [routerLink]="['/']"
-                [queryParams]="{ category: item.slug }"
-                (click)="closeAllMenus()"
-              >
-                {{ item.label }}
-              </a>
-            </li>
+          <li class="position-relative">
+            <a class="nav-link header-nav-link px-1 py-2 text-nowrap" [routerLink]="['/']"
+              [queryParams]="{ category: item.slug }" (click)="closeAllMenus()">
+              {{ item.label }}
+            </a>
+          </li>
           }
 
-          <li class="nav-item nav-dropdown" [class.is-open]="isOtherOpen()">
-            <button
-              type="button"
-              class="nav-link nav-dropdown-trigger"
-              [attr.aria-expanded]="isOtherOpen()"
-              aria-haspopup="true"
-              (click)="toggleOtherMenu()"
-            >
+          <li class="position-relative nav-dropdown" [class.is-open]="isOtherOpen()">
+            <button type="button"
+              class="nav-link header-nav-link nav-dropdown-trigger d-inline-flex align-items-center gap-1 px-1 py-2 border-0 bg-transparent text-nowrap"
+              [attr.aria-expanded]="isOtherOpen()" aria-haspopup="true" (click)="toggleOtherMenu()">
               <span>Other</span>
-              <svg
-                class="chevron-icon"
-                viewBox="0 0 16 16"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 6L8 10L12 6"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
+              <svg class="chevron-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round" />
               </svg>
             </button>
 
             @if (isOtherOpen()) {
-              <ul class="dropdown-menu" role="menu">
-                @for (subItem of otherItems; track subItem.slug) {
-                  <li role="none">
-                    <a
-                      class="dropdown-link"
-                      role="menuitem"
-                      [routerLink]="['/']"
-                      [queryParams]="{ category: subItem.slug }"
-                      (click)="closeAllMenus()"
-                    >
-                      {{ subItem.label }}
-                    </a>
-                  </li>
-                }
-              </ul>
+            <ul class="header-dropdown-menu position-absolute top-100 end-0 mt-2 py-2 list-unstyled bg-white border rounded-3 shadow-lg"
+              role="menu">
+              @for (subItem of otherItems; track subItem.slug) {
+              <li role="none">
+                <a class="dropdown-link d-block px-3 py-2 text-decoration-none" role="menuitem" [routerLink]="['/']"
+                  [queryParams]="{ category: subItem.slug }" (click)="closeAllMenus()">
+                  {{ subItem.label }}
+                </a>
+              </li>
+              }
+            </ul>
             }
           </li>
         </ul>
       </nav>
 
-      <a
-        class="whatsapp-cta"
-        [href]="whatsappUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a class="btn btn-brand-whatsapp rounded-pill d-inline-flex align-items-center justify-content-center gap-2 px-4 py-2 fw-semibold text-nowrap"
+        [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">
         <ng-container [ngTemplateOutlet]="whatsappIcon" />
         <span>Chat With Us</span>
       </a>
     </div>
 
     <!-- Mobile Menu Toggle -->
-    <button
-      type="button"
-      class="mobile-menu-toggle"
-      [attr.aria-expanded]="isMobileMenuOpen()"
-      aria-label="Toggle navigation menu"
-      (click)="toggleMobileMenu()"
-    >
+    <button type="button"
+      class="btn btn-outline-secondary d-inline-flex d-lg-none align-items-center justify-content-center p-2 rounded-3"
+      [attr.aria-expanded]="isMobileMenuOpen()" aria-label="Toggle navigation menu" (click)="toggleMobileMenu()">
       @if (isMobileMenuOpen()) {
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M6 6L18 18M18 6L6 18" stroke-linecap="round" />
-        </svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M6 6L18 18M18 6L6 18" stroke-linecap="round" />
+      </svg>
       } @else {
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M4 7H20M4 12H20M4 17H20" stroke-linecap="round" />
-        </svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 7H20M4 12H20M4 17H20" stroke-linecap="round" />
+      </svg>
       }
     </button>
   </div>
 
   <!-- Mobile Navigation Drawer -->
   @if (isMobileMenuOpen()) {
-    <div class="mobile-menu">
-      <nav aria-label="Mobile Navigation">
-        <ul class="mobile-nav-list">
-          @for (item of navItems; track item.slug) {
+  <div class="d-lg-none border-top bg-white px-3 py-3 shadow-sm">
+    <nav class="container px-0" aria-label="Mobile Navigation">
+      <ul class="list-unstyled d-flex flex-column gap-1 mb-3">
+        @for (item of navItems; track item.slug) {
+        <li>
+          <a class="mobile-nav-link d-block py-2 px-1 text-decoration-none fw-medium" [routerLink]="['/']"
+            [queryParams]="{ category: item.slug }" (click)="closeAllMenus()">
+            {{ item.label }}
+          </a>
+        </li>
+        }
+
+        <li>
+          <button type="button"
+            class="mobile-nav-link d-flex align-items-center justify-content-between w-100 py-2 px-1 border-0 bg-transparent fw-medium text-start"
+            [attr.aria-expanded]="isOtherOpen()" (click)="toggleOtherMenu()">
+            <span>Other</span>
+            <svg class="chevron-icon" [class.is-rotated]="isOtherOpen()" viewBox="0 0 16 16" fill="none"
+              xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          @if (isOtherOpen()) {
+          <ul class="mobile-sublist list-unstyled d-flex flex-column gap-1 ps-3 ms-2 my-1">
+            @for (subItem of otherItems; track subItem.slug) {
             <li>
-              <a
-                class="mobile-nav-link"
-                [routerLink]="['/']"
-                [queryParams]="{ category: item.slug }"
-                (click)="closeAllMenus()"
-              >
-                {{ item.label }}
+              <a class="mobile-sublink d-block py-2 px-1 text-decoration-none small" [routerLink]="['/']"
+                [queryParams]="{ category: subItem.slug }" (click)="closeAllMenus()">
+                {{ subItem.label }}
               </a>
             </li>
-          }
-
-          <li>
-            <button
-              type="button"
-              class="mobile-nav-link mobile-dropdown-trigger"
-              [attr.aria-expanded]="isOtherOpen()"
-              (click)="toggleOtherMenu()"
-            >
-              <span>Other</span>
-              <svg
-                class="chevron-icon"
-                [class.is-rotated]="isOtherOpen()"
-                viewBox="0 0 16 16"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 6L8 10L12 6"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </button>
-
-            @if (isOtherOpen()) {
-              <ul class="mobile-sublist">
-                @for (subItem of otherItems; track subItem.slug) {
-                  <li>
-                    <a
-                      class="mobile-sublink"
-                      [routerLink]="['/']"
-                      [queryParams]="{ category: subItem.slug }"
-                      (click)="closeAllMenus()"
-                    >
-                      {{ subItem.label }}
-                    </a>
-                  </li>
-                }
-              </ul>
             }
-          </li>
-        </ul>
+          </ul>
+          }
+        </li>
+      </ul>
 
-        <a
-          class="whatsapp-cta mobile-cta"
-          [href]="whatsappUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          (click)="closeAllMenus()"
-        >
-          <ng-container [ngTemplateOutlet]="whatsappIcon" />
-          <span>Chat With Us</span>
-        </a>
-      </nav>
-    </div>
+      <a class="btn btn-brand-whatsapp rounded-pill w-100 d-inline-flex align-items-center justify-content-center gap-2 py-2 fw-semibold"
+        [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" (click)="closeAllMenus()">
+        <ng-container [ngTemplateOutlet]="whatsappIcon" />
+        <span>Chat With Us</span>
+      </a>
+    </nav>
+  </div>
   }
 
   <ng-template #whatsappIcon>
-    <svg
-      class="whatsapp-icon"
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
+    <svg width="18" height="18" class="flex-shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true">
       <path
         d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 20.15C10.57 20.15 9.11 19.75 7.84 19L7.54 18.82L4.42 19.64L5.25 16.6L5.05 16.29C4.22 14.97 3.79 13.45 3.79 11.91C3.79 7.37 7.5 3.67 12.05 3.67C14.25 3.67 16.32 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.05 20.15ZM16.57 13.99C16.32 13.87 15.1 13.27 14.87 13.18C14.64 13.1 14.48 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 12.99 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.76 11.64 9.62 11.39C9.48 11.14 9.6 11.01 9.73 10.88C9.84 10.77 9.98 10.59 10.1 10.45C10.22 10.3 10.27 10.2 10.35 10.03C10.43 9.87 10.39 9.72 10.33 9.6C10.27 9.48 9.77 8.25 9.56 7.75C9.36 7.27 9.15 7.33 9 7.33H8.53C8.36 7.33 8.1 7.39 7.87 7.64C7.64 7.89 7 8.49 7 9.71C7 10.93 7.89 12.11 8.01 12.28C8.14 12.44 9.76 14.96 12.26 16.03C12.85 16.29 13.32 16.44 13.68 16.56C14.27 16.75 14.81 16.72 15.24 16.66C15.72 16.59 16.71 16.06 16.92 15.48C17.13 14.9 17.13 14.4 17.07 14.3C17.01 14.2 16.82 14.11 16.57 13.99Z"
-        fill="currentColor"
-      />
+        fill="currentColor" />
     </svg>
   </ng-template>
 </header>

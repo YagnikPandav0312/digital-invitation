@@ -1,1 +1,66 @@
-<p>footer works!</p>
+<footer class="site-footer pt-5 pb-4">
+  <div class="container">
+    <div class="row g-4 pb-4 border-bottom border-secondary-subtle">
+      <div class="col-12 col-lg-4">
+        <a class="d-inline-flex align-items-center gap-2 text-decoration-none" routerLink="/">
+          <svg class="brand-mark" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M11 6L24 14.5L22 39L5 34.5L11 6Z" fill="#BE185D" />
+            <path d="M24 14.5L47 21L41 37L23.5 34.5L24 14.5Z" fill="#E5B95C" />
+            <path d="M27.5 34.5L35 35.5L39 43.5C39.6 44.7 38.7 46 37.3 46H34.5C33.6 46 32.8 45.5 32.4 44.7L27.5 34.5Z"
+              fill="#ffffff" />
+            <circle cx="43.5" cy="29.5" r="4.5" fill="#ffffff" />
+          </svg>
+          <span class="d-inline-flex align-items-baseline lh-1">
+            <span class="font-display fs-4 fw-bold text-white">Digital</span><span class="font-script brand-script">Invitation</span>
+          </span>
+        </a>
+        <p class="footer-about mt-3 mb-0 small lh-lg">
+          Hand-crafted digital video invitations, custom caricatures, and WhatsApp e-cards designed in 12+ regional
+          languages with fast 24-hour delivery.
+        </p>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <h4 class="footer-heading text-uppercase fw-bold small mb-3">Popular Categories</h4>
+        <ul class="footer-links list-unstyled d-flex flex-column gap-2 mb-0">
+          @for (item of categoryLinks; track item.slug) {
+            <li>
+              <a class="text-decoration-none" [routerLink]="['/']" [queryParams]="{ category: item.slug }">{{ item.label }}</a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <h4 class="footer-heading text-uppercase fw-bold small mb-3">Ceremonies</h4>
+        <ul class="footer-links list-unstyled d-flex flex-column gap-2 mb-0">
+          @for (item of ceremonyLinks; track item.slug) {
+            <li>
+              <a class="text-decoration-none" [routerLink]="['/']" [queryParams]="{ category: item.slug }">{{ item.label }}</a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="col-12 col-md-4 col-lg-3">
+        <h4 class="footer-heading text-uppercase fw-bold small mb-3">Quick Support</h4>
+        <ul class="footer-links list-unstyled d-flex flex-column gap-2 mb-3">
+          <li><a class="text-decoration-none" href="#how-it-works">How It Works</a></li>
+          <li><a class="text-decoration-none" href="#pricing">Packages &amp; Pricing</a></li>
+          <li><a class="text-decoration-none" href="#faq">FAQs &amp; Turnaround</a></li>
+        </ul>
+        <div class="d-grid d-sm-inline-block">
+          <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer"
+            class="btn btn-brand-whatsapp rounded-pill px-4 py-2 fw-semibold">
+            Chat With Us on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 pt-3 small text-center text-md-start">
+      <span>© {{ currentYear }} DigitalInvitation. All rights reserved.</span>
+      <span>1080p HD Video Invites • Interactive PDF E-Cards • Worldwide WhatsApp Delivery</span>
+    </div>
+  </div>
+</footer>

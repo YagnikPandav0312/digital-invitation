@@ -1,0 +1,357 @@
+.surface-silk {
+  background-color: var(--surface-silk);
+}
+
+.brand-text-primary {
+  color: var(--brand-primary-mid);
+}
+
+.eyebrow {
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  color: var(--brand-primary-mid);
+}
+
+.section-heading {
+  font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+}
+
+/* Buttons */
+.btn-brand-primary {
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-mid) 100%);
+  border: none;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(131, 24, 67, 0.24);
+  &:hover {
+    filter: brightness(1.08);
+    color: #ffffff;
+  }
+}
+
+.btn-brand-whatsapp {
+  background: linear-gradient(135deg, #22c55e 0%, var(--brand-whatsapp-dark) 100%);
+  border: none;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(22, 163, 74, 0.22);
+  &:hover {
+    filter: brightness(1.06);
+    color: #ffffff;
+  }
+}
+
+/* Hero */
+.hero-section {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 15%, rgba(212, 160, 67, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 12% 80%, rgba(157, 23, 77, 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, #fdf5f8 0%, #fffdfc 100%);
+  border-color: var(--border-subtle) !important;
+}
+
+.hero-pill {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(212, 160, 67, 0.45);
+}
+
+.star-badge {
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-mid) 100%);
+  color: #fef3c7;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  line-height: 1.13;
+  letter-spacing: -0.02em;
+}
+
+.accent-gradient-text {
+  background: linear-gradient(135deg, #831843 0%, #be185d 55%, #b4781f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  color: var(--ink-500);
+  max-width: 540px;
+}
+
+.hero-halo {
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(212, 160, 67, 0.28) 0%, rgba(157, 23, 77, 0.08) 55%, transparent 72%);
+}
+
+.secondary-card-peek {
+  position: absolute;
+  right: 34px;
+  top: 72px;
+  width: 190px;
+  height: 270px;
+  background: linear-gradient(155deg, #fdf2f8 0%, #fce7f3 100%);
+  border: 1px solid rgba(157, 23, 77, 0.2);
+  transform: rotate(9deg);
+}
+
+.peek-tag {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--brand-primary-mid);
+}
+
+.phone-mockup {
+  z-index: 2;
+  width: min(268px, 100%);
+  background: linear-gradient(160deg, #271a22 0%, #140a10 100%);
+  border-radius: 36px;
+  border: 1px solid rgba(212, 160, 67, 0.4);
+}
+
+.phone-notch {
+  width: 84px;
+  height: 6px;
+  background: #4b3341;
+}
+
+.phone-screen {
+  border-radius: 26px;
+  min-height: 400px;
+  background: linear-gradient(160deg, #4c0519 0%, #831843 58%, #581c3a 100%);
+}
+
+.phone-inner-arch {
+  border-radius: 130px 130px 20px 20px;
+  border: 1px solid rgba(229, 185, 92, 0.45);
+}
+
+.invite-crest,
+.invite-events {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #f3d08a;
+}
+
+.invite-events {
+  letter-spacing: normal;
+}
+
+.preview-play-pill {
+  background: linear-gradient(135deg, rgba(229, 185, 92, 0.24), rgba(255, 255, 255, 0.14));
+  color: #ffffff;
+  border: 1px solid rgba(229, 185, 92, 0.6);
+}
+
+.floating-chip {
+  position: absolute;
+  z-index: 3;
+  border: 1px solid rgba(212, 160, 67, 0.35);
+  &.chip-top {
+    top: 22px;
+    left: 16px;
+  }
+  &.chip-bottom {
+    bottom: 22px;
+    right: 12px;
+  }
+}
+
+.chip-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--brand-whatsapp);
+}
+
+/* Categories & Filters */
+.category-pill-card {
+  background: #ffffff;
+  border-color: var(--border-subtle) !important;
+  transition: transform 0.16s ease, box-shadow 0.18s ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(131, 24, 67, 0.08);
+  }
+  &.is-active {
+    background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-mid) 100%);
+    color: #ffffff;
+    border-color: transparent !important;
+    .cat-tagline {
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .cat-count {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fef3c7;
+    }
+  }
+}
+
+.cat-icon {
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  font-size: 17px;
+}
+
+.cat-tagline {
+  color: var(--ink-500);
+  font-size: 11.5px;
+}
+
+.cat-count {
+  background: var(--brand-blush-soft);
+  color: var(--brand-primary);
+}
+
+.format-chip {
+  border: 1px solid rgba(131, 24, 67, 0.18);
+  background: var(--surface-ivory);
+  color: var(--ink-700);
+  &.is-active {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #ffffff;
+  }
+}
+
+/* Catalog Poster Cards */
+.invite-card {
+  border-color: var(--border-subtle);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 34px rgba(76, 5, 25, 0.12) !important;
+    .thumb-play-overlay {
+      opacity: 1;
+    }
+    .thumb-artwork {
+      transform: scale(1.04);
+    }
+  }
+}
+
+.invite-thumb {
+  aspect-ratio: 3 / 4;
+  cursor: pointer;
+}
+
+.thumb-arch-border {
+  inset: 10px;
+  border: 1px solid;
+  border-radius: 135px 135px 14px 14px;
+  pointer-events: none;
+}
+
+.format-badge {
+  background: rgba(17, 24, 39, 0.58);
+}
+
+.highlight-badge {
+  background: linear-gradient(135deg, #d4a043 0%, #b4781f 100%);
+}
+
+.thumb-artwork {
+  transition: transform 0.25s ease;
+}
+
+.art-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.13em;
+}
+
+.thumb-play-overlay {
+  z-index: 2;
+  background: rgba(42, 7, 24, 0.56);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.play-circle {
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  background: linear-gradient(135deg, var(--brand-gold) 0%, #b4781f 100%);
+}
+
+/* Process, Languages, Pricing, Reviews, FAQ, CTA, Modal */
+.step-num {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-gold) 100%);
+}
+
+.lang-pill {
+  background: var(--brand-blush-soft);
+  border: 1px solid rgba(157, 23, 77, 0.14);
+  color: var(--brand-primary);
+}
+
+.pricing-card {
+  border-color: var(--border-subtle);
+  .plan-cta {
+    background: var(--brand-primary);
+    color: #ffffff;
+  }
+  &.is-featured {
+    background: linear-gradient(160deg, #4c0519 0%, #831843 100%);
+    color: #fff7ed;
+    border-color: rgba(229, 185, 92, 0.55);
+    .plan-sub,
+    .plan-turnaround,
+    li {
+      color: #f3d7e2;
+    }
+    .plan-cta {
+      background: linear-gradient(135deg, #e5b95c 0%, #c98e27 100%);
+      color: #250b18;
+    }
+  }
+}
+
+.popular-ribbon {
+  top: -12px;
+  right: 22px;
+  background: linear-gradient(135deg, #e5b95c 0%, #c98e27 100%);
+  color: #250b18;
+}
+
+.review-avatar {
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-gold) 100%);
+}
+
+.review-stars {
+  color: #d4a043;
+  letter-spacing: 2px;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: var(--brand-blush-soft);
+  color: var(--brand-primary);
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: 0 0 0 0.2rem rgba(157, 23, 77, 0.18);
+}
+
+.cta-box {
+  background: linear-gradient(135deg, #4c0519 0%, #831843 60%, #9d174d 100%);
+  border: 1px solid rgba(229, 185, 92, 0.4);
+}
+
+.cta-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #f3d08a;
+}
+
+.modal-backdrop-custom {
+  background: rgba(24, 9, 17, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.modal-phone-preview {
+  min-height: 350px;
+}

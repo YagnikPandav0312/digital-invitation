@@ -1,3 +1,23 @@
+@import '../node_modules/bootstrap/scss/bootstrap.scss';
+@import './styles/landing';
+
+:root {
+  --brand-primary: #831843;
+  --brand-primary-mid: #9d174d;
+  --brand-primary-dark: #5e1030;
+  --brand-gold: #d4a043;
+  --brand-gold-soft: #fef3c7;
+  --brand-blush-soft: #fdf2f8;
+  --brand-whatsapp: #1ea83c;
+  --brand-whatsapp-dark: #168a2f;
+  --ink-900: #1b1117;
+  --ink-700: #43323b;
+  --ink-500: #75636d;
+  --surface-silk: #fdf8f6;
+  --surface-ivory: #fffdfc;
+  --border-subtle: rgba(131, 24, 67, 0.11);
+}
+
 /* Global base styles */
 *,
 *::before,
@@ -5,12 +25,24 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #1f2937;
-  background-color: #ffffff;
+  color: var(--ink-900);
+  background-color: var(--surface-ivory);
   -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+.font-script {
+  font-family: 'Great Vibes', 'Brush Script MT', cursive;
 }
