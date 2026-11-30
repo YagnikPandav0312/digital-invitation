@@ -1,6 +1,6 @@
-import { NgTemplateOutlet } from '@angular/common';
 import { Component, ElementRef, HostListener, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { buildWhatsAppUrl } from '../../shared/whatsapp';
 
 export interface NavItem {
   label: string;
@@ -9,14 +9,14 @@ export interface NavItem {
 
 @Component({
   selector: 'app-header',
-  imports: [NgTemplateOutlet, RouterLink],
+  imports: [RouterLink],
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })
 export class Header {
   private readonly elementRef = inject(ElementRef<HTMLElement>);
 
-  readonly navItems: readonly any[] = [
+  readonly navItems: readonly NavItem[] = [
     { label: 'Wedding', slug: 'wedding' },
     { label: 'Birthday', slug: 'birthday' },
     { label: 'Baby Shower', slug: 'baby-shower' },
@@ -31,7 +31,7 @@ export class Header {
     { label: 'Festive & Corporate', slug: 'festive-corporate' },
   ];
 
-  readonly whatsappUrl = 'https://wa.me/?text=Hello%20MyPrachar%20Invitation';
+  readonly whatsappUrl = buildWhatsAppUrl('Hello MyPrachar Invitation');
 
   readonly isOtherOpen = signal(false);
   readonly isMobileMenuOpen = signal(false);

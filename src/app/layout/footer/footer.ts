@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { buildWhatsAppUrl } from '../../shared/whatsapp';
 
 @Component({
   imports: [RouterLink],
@@ -25,6 +26,7 @@ export class Footer {
     { label: 'Festive & Corporate', slug: 'festive-corporate' },
   ];
 
-  readonly whatsappUrl =
-    'https://wa.me/?text=' + encodeURIComponent('Hello DigitalInvitation! I want to inquire about an invite.');
+  readonly whatsappUrl = buildWhatsAppUrl(
+    'Hello DigitalInvitation! I want to inquire about an invite.'
+  );
 }

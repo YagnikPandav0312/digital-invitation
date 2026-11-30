@@ -1,138 +1,83 @@
 <!-- Hero Section -->
-<section class="hero-section py-5 border-bottom">
-  <div class="container py-lg-3">
-    <div class="row align-items-center g-4 g-lg-5">
-      <div class="col-12 col-lg-6 text-center text-lg-start">
-        <div class="hero-pill d-inline-flex align-items-center gap-2 rounded-pill px-3 py-1 mb-3 shadow-sm">
-          <span class="badge rounded-pill star-badge">4.9 ★</span>
-          <span class="small">Trusted by 5,000+ families worldwide</span>
-        </div>
+<section class="hero-section position-relative overflow-hidden py-5 border-bottom">
+  <svg class="hero-floral hero-floral-tl" viewBox="0 0 220 180" fill="none" aria-hidden="true">
+    <path
+      d="M18 0C30 42 52 78 86 108M52 54C32 48 16 56 6 70C24 72 40 66 52 54ZM68 78C76 54 96 42 114 38C106 58 88 72 68 78ZM40 28C48 14 62 6 78 4C70 18 56 26 40 28ZM86 108C104 96 124 94 142 100C124 112 104 114 86 108ZM86 108C76 126 74 144 82 160C94 144 96 126 86 108Z"
+      stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="122" cy="64" r="3" stroke="currentColor" stroke-width="1.2" />
+    <circle cx="148" cy="84" r="2.2" stroke="currentColor" stroke-width="1.2" />
+  </svg>
 
+  <svg class="hero-floral hero-floral-tr" viewBox="0 0 220 180" fill="none" aria-hidden="true">
+    <path
+      d="M18 0C30 42 52 78 86 108M52 54C32 48 16 56 6 70C24 72 40 66 52 54ZM68 78C76 54 96 42 114 38C106 58 88 72 68 78ZM40 28C48 14 62 6 78 4C70 18 56 26 40 28ZM86 108C104 96 124 94 142 100C124 112 104 114 86 108Z"
+      stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="116" cy="118" r="2.8" stroke="currentColor" stroke-width="1.2" />
+  </svg>
+
+  <svg class="hero-floral hero-floral-bl d-none d-md-block" viewBox="0 0 240 160" fill="none" aria-hidden="true">
+    <path
+      d="M10 160C44 122 86 92 138 72M56 118C38 98 34 74 42 54C58 70 64 94 56 118ZM84 98C98 76 122 64 146 64C132 84 110 96 84 98ZM112 84C128 96 146 114 156 136C134 126 118 106 112 84ZM32 138C18 128 8 112 4 94C22 104 32 120 32 138Z"
+      stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="164" cy="52" r="2.8" stroke="currentColor" stroke-width="1.2" />
+  </svg>
+
+  <svg class="hero-floral hero-floral-br d-none d-md-block" viewBox="0 0 240 160" fill="none" aria-hidden="true">
+    <path
+      d="M10 160C44 122 86 92 138 72M56 118C38 98 34 74 42 54C58 70 64 94 56 118ZM84 98C98 76 122 64 146 64C132 84 110 96 84 98ZM112 84C128 96 146 114 156 136C134 126 118 106 112 84Z"
+      stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="172" cy="70" r="2.5" stroke="currentColor" stroke-width="1.2" />
+  </svg>
+
+  <div class="container py-lg-5 position-relative z-1">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-8 text-center py-lg-2">
         <h1 class="hero-title font-display fw-bold mb-3">
-          Craft Memorable <span class="accent-gradient-text">Digital &amp; Video</span> Invitations
+          Craft Memorable <span class="accent-gradient-text">Digital &amp; Video</span> Invitations for Every Occasion
         </h1>
 
-        <p class="hero-subtitle mx-auto mx-lg-0 mb-4">
-          Bespoke 9:16 WhatsApp-ready invitation videos, hand-crafted caricatures, and interactive e-cards for
-          Weddings, Baby Showers, Birthdays &amp; sacred ceremonies — tailored in 12+ languages within 24 hours.
+        <!-- <p class="hero-subtitle mx-auto mb-4">
+          WhatsApp-ready 9:16 invitation videos, caricatures, and interactive e-cards tailored in 12+ languages.
         </p>
 
-        <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-2 gap-sm-3 mb-4">
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-2 gap-sm-3">
           <a href="#catalog" class="btn btn-brand-primary rounded-pill px-4 py-2 fw-semibold">
             Explore Designs <span aria-hidden="true">→</span>
           </a>
           <a [href]="generalWhatsAppUrl" target="_blank" rel="noopener noreferrer"
-            class="btn btn-brand-whatsapp rounded-pill px-4 py-2 fw-semibold">
-            Order on WhatsApp
+            class="btn btn-brand-whatsapp rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center justify-content-center gap-2">
+            <i class="fa-brands fa-whatsapp fs-5" aria-hidden="true"></i>
+            <span>Order on WhatsApp</span>
           </a>
-        </div>
-
-        <div class="row row-cols-2 row-cols-sm-4 g-2 text-start">
-          <div class="col">
-            <div class="bg-white bg-opacity-75 border rounded-4 p-2 px-3 h-100">
-              <strong class="d-block fs-6 brand-text-primary">24 Hrs</strong>
-              <span class="small text-muted">Express Delivery</span>
-            </div>
-          </div>
-          <div class="col">
-            <div class="bg-white bg-opacity-75 border rounded-4 p-2 px-3 h-100">
-              <strong class="d-block fs-6 brand-text-primary">12+</strong>
-              <span class="small text-muted">Languages</span>
-            </div>
-          </div>
-          <div class="col">
-            <div class="bg-white bg-opacity-75 border rounded-4 p-2 px-3 h-100">
-              <strong class="d-block fs-6 brand-text-primary">1080p HD</strong>
-              <span class="small text-muted">Zero Watermark</span>
-            </div>
-          </div>
-          <div class="col">
-            <div class="bg-white bg-opacity-75 border rounded-4 p-2 px-3 h-100">
-              <strong class="d-block fs-6 brand-text-primary">Free</strong>
-              <span class="small text-muted">Draft Revisions</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-12 col-lg-6">
-        <div class="hero-showcase position-relative d-flex justify-content-center py-3">
-          <div class="hero-halo position-absolute top-50 start-50 translate-middle rounded-circle" aria-hidden="true"></div>
-
-          <div class="secondary-card-peek d-none d-md-flex flex-column justify-content-center text-center rounded-4 p-3 shadow"
-            aria-hidden="true">
-            <span class="peek-tag text-uppercase fw-bold">Save The Date</span>
-            <p class="font-script fs-3 mb-1 mt-2 text-dark">Rohan &amp; Ananya</p>
-            <span class="small brand-text-primary">22 Jan • Jaipur</span>
-          </div>
-
-          <div class="floating-chip chip-top d-none d-md-inline-flex align-items-center gap-2 bg-white rounded-4 px-3 py-2 shadow-sm small">
-            <span class="chip-dot rounded-circle"></span>
-            <span>Custom Music &amp; Voiceover</span>
-          </div>
-
-          <div class="phone-mockup position-relative p-2 shadow-lg">
-            <div class="phone-notch mx-auto rounded-pill my-1"></div>
-            <div class="phone-screen d-flex p-3 text-white">
-              <div class="phone-inner-arch flex-grow-1 d-flex flex-column align-items-center justify-content-center text-center p-3">
-                <div class="invite-crest text-uppercase mb-3">✦ SHUBH VIVAH ✦</div>
-                <div class="fs-1 mb-2" aria-hidden="true">🪷</div>
-                <p class="font-script display-6 mb-2 lh-1">Aarav &amp; Meera</p>
-                <p class="small opacity-75 mb-3">14 December • Palace Courtyard, Udaipur</p>
-                <div class="d-flex gap-2 small invite-events mb-4">
-                  <span>Haldi</span><span>•</span><span>Sangeet</span><span>•</span><span>Pheras</span>
-                </div>
-                <button type="button" class="btn btn-sm preview-play-pill rounded-pill px-3 py-2 fw-semibold"
-                  (click)="openPreview(templates[0])">
-                  ▶ Preview Sample
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="floating-chip chip-bottom d-none d-md-flex flex-column bg-white rounded-4 px-3 py-2 shadow-sm">
-            <strong class="brand-text-primary small">Starting ₹449</strong>
-            <span class="text-muted small">MP4 Video &amp; Interactive PDF</span>
-          </div>
-        </div>
+        </div> -->
       </div>
     </div>
   </div>
 </section>
 
 <!-- Occasion Category Strip -->
-<section class="py-5">
+<section class="milestone-section py-5 border-bottom">
   <div class="container">
-    <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2 mb-4">
-      <div>
-        <span class="eyebrow d-inline-block text-uppercase fw-bold mb-1">Curated Collections</span>
-        <h2 class="section-heading font-display fw-bold mb-0">Celebrate Every Milestone</h2>
-      </div>
-      <a href="#catalog" class="brand-text-primary fw-semibold text-decoration-none small" (click)="selectCategory('all')">
-        View all {{ templates.length }} designs →
-      </a>
+    <div class="text-center mb-4">
+      <!-- <span class="eyebrow d-inline-block text-uppercase fw-bold mb-1">Curated Collections</span> -->
+      <app-ornate-heading title="Celebrate Every Milestone" />
+      <p class="small text-muted mt-2 mb-0">
+        Bespoke video invites, caricatures, and WhatsApp e-cards crafted for every special occasion.
+      </p>
     </div>
 
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-2 g-md-3">
-      @for (cat of categories; track cat.slug) {
-        <div class="col">
-          <button
-            type="button"
-            class="category-pill-card w-100 h-100 d-flex align-items-center gap-2 p-2 px-3 rounded-4 border text-start"
-            [class.is-active]="activeCategory() === cat.slug"
-            (click)="selectCategory(cat.slug)"
-          >
-            <span class="cat-icon rounded-3 d-grid flex-shrink-0"
-              [style.backgroundColor]="cat.accent + '1a'" [style.color]="cat.accent">
-              {{ cat.icon }}
-            </span>
-            <span class="flex-grow-1 min-w-0">
-              <strong class="d-block small text-truncate">{{ cat.label }}</strong>
-              <small class="d-block text-truncate cat-tagline">{{ cat.tagline }}</small>
-            </span>
-            <span class="badge rounded-pill cat-count">{{ categoryCount(cat.slug) }}</span>
-          </button>
+    <div class="row g-3">
+      @for (cat of categories; track cat.slug; let isLast = $last) {
+      <div [class]="isLast ? 'col-12 col-lg' : 'col-6 col-lg'">
+        <div
+          class="category-pill-card w-100 h-100 d-flex flex-column align-items-center justify-content-center text-center gap-3 p-4 rounded-4 border position-relative overflow-hidden"
+          [style.--cat-accent]="cat.accent">
+          <span class="cat-icon rounded-circle d-grid flex-shrink-0 position-relative z-1">
+            {{ cat.icon }}
+          </span>
+          <strong class="cat-title font-display fw-bold mb-0 position-relative z-1">{{ cat.label }}</strong>
         </div>
+      </div>
       }
     </div>
   </div>
@@ -141,232 +86,165 @@
 <!-- Main Catalog Grid -->
 <section id="catalog" class="surface-silk py-5">
   <div class="container">
-    <div class="bg-white border rounded-4 p-3 p-md-4 mb-4 shadow-sm">
-      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-3">
-        <div>
-          <span class="eyebrow d-inline-block text-uppercase fw-bold mb-1">Ready To Customize</span>
-          <h2 class="section-heading font-display fw-bold mb-1">
-            {{ activeCategory() === 'all' ? 'Signature Invitation Gallery' : activeCategoryLabel() + ' Invitations' }}
-          </h2>
-          <p class="small text-muted mb-0">
-            Showing {{ filteredTemplates().length }} bespoke template{{ filteredTemplates().length === 1 ? '' : 's' }}
-          </p>
-        </div>
-
-        <div class="d-flex flex-column flex-sm-row gap-2">
-          <input
-            type="search"
-            class="form-control rounded-pill px-3"
-            placeholder="Search theme, language, event..."
-            [value]="searchQuery()"
-            (input)="onSearchInput($event)"
-            aria-label="Search invitation templates"
-          />
-
-          <div class="flex-shrink-0">
-            <select
-              class="form-select rounded-pill px-3"
-              [value]="sortBy()"
-              (change)="onSortChange($event)"
-              aria-label="Sort templates"
-            >
-              <option value="popular">Sort: Featured</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <div class="d-flex align-items-center flex-wrap gap-2">
-        @for (fmt of formats; track fmt) {
-          <button
-            type="button"
-            class="btn btn-sm rounded-pill px-3 format-chip"
-            [class.is-active]="selectedFormat() === fmt"
-            (click)="selectedFormat.set(fmt)"
-          >
-            {{ fmt }}
-          </button>
-        }
-        @if (activeCategory() !== 'all' || selectedFormat() !== 'All' || searchQuery()) {
-          <button type="button" class="btn btn-link btn-sm text-decoration-none fw-semibold brand-text-primary"
-            (click)="resetFilters()">
-            Reset filters
-          </button>
-        }
-      </div>
+    <div class="text-center mb-5">
+      <!-- <span class="eyebrow d-inline-block text-uppercase fw-bold mb-1">Ready To Customize</span> -->
+      <h2 class="section-heading font-display fw-bold mb-1">Signature Invitation Gallery</h2>
+      <p class="small text-muted mb-0">
+        Explore hand-crafted designs across every occasion — preview details and order directly on WhatsApp.
+      </p>
     </div>
 
-    @if (filteredTemplates().length > 0) {
-      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 g-md-4">
-        @for (item of filteredTemplates(); track item.id) {
+    <div class="d-flex flex-column gap-5">
+      @for (group of catalogGroups(); track group.slug) {
+      <div class="catalog-category-block">
+        <div class="text-center mb-4">
+          <app-ornate-heading [title]="group.label" level="h3" />
+        </div>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 g-md-4">
+          @for (item of group.visibleItems; track item.id) {
           <div class="col">
-            <article class="card invite-card h-100 rounded-4 overflow-hidden shadow-sm">
+            <article class="card invite-card h-100 rounded-4 p-2 p-sm-3 bg-white shadow-sm d-flex flex-column">
               <div
-                class="invite-thumb position-relative d-flex flex-column justify-content-between p-3 overflow-hidden"
+                class="invite-thumb rounded-3 position-relative d-flex flex-column justify-content-between p-3 overflow-hidden"
                 [style.background]="'linear-gradient(155deg, ' + item.palette.bgFrom + ', ' + item.palette.bgTo + ')'"
-                [style.color]="item.palette.text"
-                (click)="openPreview(item)"
-              >
+                [style.color]="item.palette.text" (click)="openPreview(item)">
                 <div class="thumb-arch-border position-absolute" [style.borderColor]="item.palette.accent + '55'"></div>
 
-                <div class="d-flex justify-content-between gap-2 position-relative z-1">
-                  <span class="badge rounded-pill format-badge">{{ item.durationOrPages }}</span>
+                <div class="position-relative z-1">
                   @if (item.badge) {
-                    <span class="badge rounded-pill highlight-badge">{{ item.badge }}</span>
+                  <span class="badge rounded-pill highlight-badge px-3 py-2">{{ item.badge }}</span>
                   }
                 </div>
 
-                <div class="thumb-artwork text-center px-2 py-3 position-relative z-1">
+                <div class="thumb-artwork text-center px-2 py-3 my-auto position-relative z-1">
                   <span class="art-eyebrow d-block text-uppercase fw-bold mb-1" [style.color]="item.palette.accent">
                     {{ item.sampleHeadline }}
                   </span>
-                  <h3 class="font-script fs-2 lh-1 mb-1">{{ item.sampleCoupleOrHost }}</h3>
+                  <h4 class="font-script fs-2 lh-1 mb-1">{{ item.sampleCoupleOrHost }}</h4>
                   <p class="small opacity-75 mb-0">{{ item.sampleDate }}</p>
                 </div>
 
-                <div class="text-center position-relative z-1">
-                  <span class="text-uppercase small opacity-75">{{ item.format }}</span>
-                </div>
-
-                <div class="thumb-play-overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center gap-2 text-white fw-semibold small">
+                <div
+                  class="thumb-play-overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center gap-2 text-white fw-semibold small">
                   <span class="play-circle rounded-circle d-grid">▶</span>
                   <span>Preview Template</span>
                 </div>
               </div>
 
-              <div class="card-body d-flex flex-column p-3">
-                <div class="d-flex justify-content-between align-items-center small mb-1">
-                  <span class="fw-bold brand-text-primary">{{ item.categoryLabel }}</span>
-                  <span class="text-muted">{{ item.languages.slice(0, 2).join(' • ') }}</span>
-                </div>
+              <div class="pt-3 px-1 pb-1 d-flex flex-column flex-grow-1">
+                <h4 class="invite-card-title font-display fw-bold mb-3" (click)="openPreview(item)">
+                  {{ item.title }}
+                </h4>
 
-                <h3 class="h6 fw-semibold mb-2">{{ item.title }}</h3>
-
-                <div class="d-flex align-items-baseline gap-2 mb-3">
-                  <span class="fs-5 fw-bold">₹{{ item.price }}</span>
-                  <span class="small text-muted text-decoration-line-through">₹{{ item.originalPrice }}</span>
-                  <span class="badge rounded-pill text-bg-success bg-opacity-10 text-success">
-                    {{ discountPercent(item) }}% OFF
-                  </span>
-                </div>
-
-                <div class="mt-auto row g-2">
-                  <div class="col-5">
-                    <button type="button" class="btn btn-light border w-100 btn-sm rounded-3 fw-semibold py-2"
-                      (click)="openPreview(item)">
-                      Preview
-                    </button>
+                <div class="mt-auto d-flex align-items-center justify-content-between gap-2">
+                  <div class="d-flex align-items-baseline gap-2">
+                    <span class="fs-5 fw-bold text-dark">₹{{ item.price }}</span>
+                    <span class="small text-muted text-decoration-line-through">₹{{ item.originalPrice }}</span>
                   </div>
-                  <div class="col-7">
-                    <a
-                      class="btn btn-brand-primary w-100 btn-sm rounded-3 fw-semibold py-2"
-                      [href]="getOrderUrl(item)"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Order Now
-                    </a>
-                  </div>
+
+                  <a [href]="getShareUrl(item)" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-sm btn-share-outline rounded-2 px-2 py-1 fw-medium d-inline-flex align-items-center gap-1 flex-shrink-0"
+                    (click)="$event.stopPropagation()">
+                    <i class="fa-solid fa-share" aria-hidden="true"></i>
+                    <span>Share</span>
+                  </a>
                 </div>
               </div>
             </article>
           </div>
+          }
+        </div>
+
+        @if (group.hasMore) {
+        <div class="text-center mt-4">
+          <button type="button" class="btn btn-explore-more rounded-pill px-4 py-2 fw-semibold btn-sm"
+            (click)="toggleCategoryExpand(group.slug)">
+            {{ group.isExpanded ? 'Show Less' : 'Explore More ' + group.label + ' →' }}
+          </button>
+        </div>
         }
       </div>
-    } @else {
-      <div class="bg-white border rounded-4 p-5 text-center">
-        <p class="fw-semibold mb-1">No templates matched your current filter.</p>
-        <p class="small text-muted mb-3">Try clearing your search or switching back to all occasions.</p>
-        <button type="button" class="btn btn-brand-primary rounded-pill px-4" (click)="resetFilters()">
-          Show All Templates
-        </button>
-      </div>
-    }
+      }
+    </div>
   </div>
 </section>
 
 <!-- How It Works -->
-<section class="py-5" id="how-it-works">
+<section class="process-section py-5 border-bottom" id="how-it-works">
   <div class="container">
-    <div class="text-center mb-4 mb-lg-5">
-      <span class="eyebrow d-inline-block text-uppercase fw-bold mb-1">Effortless 4-Step Studio</span>
-      <h2 class="section-heading font-display fw-bold">From Template to WhatsApp in 24 Hours</h2>
+    <div class="text-center mx-auto process-header mb-4 mb-lg-5">
+      <!-- <span class="eyebrow d-inline-block text-uppercase fw-bold mb-1">Concierge Invite Studio</span> -->
+      <app-ornate-heading title="From Template to WhatsApp in 24 Hours" />
+      <p class="small text-muted mt-2 mb-0">
+        Sit back while our designers handle typography, music syncing, and formatting for you.
+      </p>
     </div>
 
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 g-md-4">
-      @for (step of processSteps; track step.step) {
-        <div class="col">
-          <div class="card h-100 rounded-4 border p-4 shadow-sm">
-            <span class="step-num rounded-3 d-inline-flex align-items-center justify-content-center fw-bold text-white mb-3">
-              {{ step.step }}
+    <div class="row g-4 align-items-stretch">
+      <div class="col-12 col-lg-5">
+        <aside
+          class="studio-promise-card h-100 rounded-4 p-4 p-lg-5 d-flex flex-column justify-content-between text-white shadow-lg">
+          <div>
+            <span class="studio-promise-badge badge rounded-pill px-3 py-2 mb-3 fw-semibold">
+              <i class="fa-regular fa-clock me-1" aria-hidden="true"></i>
+              24-Hour Express Promise
             </span>
-            <h3 class="h5 fw-bold mb-2">{{ step.title }}</h3>
-            <p class="small text-muted mb-0">{{ step.description }}</p>
-          </div>
-        </div>
-      }
-    </div>
-  </div>
-</section>
+            <h3 class="font-display fw-bold h3 mb-3">Zero Editing Apps. 100% Done-For-You.</h3>
+            <p class="small studio-promise-copy mb-4 lh-lg">
+              Just text us your occasion details on WhatsApp. Our studio crafts your draft preview within 12 hours and
+              delivers the final watermark-free file ready to share with every guest.
+            </p>
 
-<!-- Languages & Pricing Packages -->
-<section class="surface-silk py-5" id="pricing">
-  <div class="container">
-    <div class="bg-white border rounded-4 p-4 mb-5 shadow-sm">
-      <div class="row align-items-center g-4">
-        <div class="col-12 col-lg-6">
-          <span class="eyebrow d-inline-block text-uppercase fw-bold mb-1">Pan-India &amp; Global Ready</span>
-          <h2 class="section-heading font-display fw-bold mb-2">Designed in 12+ Regional Languages</h2>
-          <p class="small text-muted mb-0">
-            Celebrate in your mother tongue — switch scripts, create bilingual cards, or add a warm human voiceover.
-          </p>
-        </div>
-        <div class="col-12 col-lg-6">
-          <div class="d-flex flex-wrap gap-2">
-            @for (lang of languages; track lang) {
-              <span class="badge rounded-pill lang-pill px-3 py-2 fw-semibold">{{ lang }}</span>
-            }
+            <ul class="list-unstyled d-flex flex-column gap-3 small mb-4">
+              <li class="d-flex align-items-center gap-2">
+                <i class="fa-solid fa-circle-check studio-check" aria-hidden="true"></i>
+                <span>Custom music, couple photos &amp; clickable map links</span>
+              </li>
+              <li class="d-flex align-items-center gap-2">
+                <i class="fa-solid fa-circle-check studio-check" aria-hidden="true"></i>
+                <span>Complimentary draft review before final export</span>
+              </li>
+              <li class="d-flex align-items-center gap-2">
+                <i class="fa-solid fa-circle-check studio-check" aria-hidden="true"></i>
+                <span>Crisp 1080p vertical format built for WhatsApp</span>
+              </li>
+            </ul>
           </div>
+
+          <a [href]="generalWhatsAppUrl" target="_blank" rel="noopener noreferrer"
+            class="btn btn-brand-whatsapp rounded-pill w-100 py-2 fw-semibold d-inline-flex align-items-center justify-content-center gap-2">
+            <i class="fa-brands fa-whatsapp fs-5" aria-hidden="true"></i>
+            <span>Start Your Invite on WhatsApp →</span>
+          </a>
+        </aside>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div class="studio-timeline position-relative d-flex flex-column gap-3 h-100 justify-content-between">
+          @for (step of processSteps; track step.step; let isLast = $last) {
+          <article
+            class="timeline-step-card rounded-4 border p-3 p-sm-4 position-relative d-flex align-items-start gap-3 gap-sm-4"
+            [class.is-final]="isLast">
+            <div class="timeline-node d-flex flex-column align-items-center flex-shrink-0">
+              <span
+                class="step-num rounded-circle d-inline-flex align-items-center justify-content-center fw-bold text-white">
+                <i [class]="step.icon" aria-hidden="true"></i>
+              </span>
+              <span class="timeline-step-code fw-bold mt-1">{{ step.step }}</span>
+            </div>
+
+            <div class="flex-grow-1 min-w-0">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                <h3 class="h5 font-display fw-bold mb-0">{{ step.title }}</h3>
+                <span class="step-pill badge rounded-pill fw-semibold">{{ step.badge }}</span>
+              </div>
+              <p class="small process-desc mb-0">{{ step.description }}</p>
+            </div>
+          </article>
+          }
         </div>
       </div>
-    </div>
-
-    <div class="text-center mb-4">
-      <span class="eyebrow d-inline-block text-uppercase fw-bold mb-1">Transparent Packages</span>
-      <h2 class="section-heading font-display fw-bold">Pick the Format That Fits Your Event</h2>
-    </div>
-
-    <div class="row row-cols-1 row-cols-lg-3 g-4 align-items-stretch">
-      @for (plan of pricingPlans; track plan.name) {
-        <div class="col">
-          <div class="card pricing-card position-relative h-100 rounded-4 p-4 shadow-sm" [class.is-featured]="plan.featured">
-            @if (plan.featured) {
-              <span class="badge rounded-pill popular-ribbon position-absolute px-3 py-2">Most Popular</span>
-            }
-            <h3 class="h4 font-display fw-bold mb-1">{{ plan.name }}</h3>
-            <p class="small plan-sub mb-3">{{ plan.subtitle }}</p>
-            <div class="mb-3">
-              <strong class="display-6 fw-bold d-block">{{ plan.price }}</strong>
-              <span class="small plan-turnaround">{{ plan.turnaround }}</span>
-            </div>
-            <ul class="list-unstyled d-flex flex-column gap-2 small mb-4">
-              @for (feat of plan.features; track feat) {
-                <li>✓ {{ feat }}</li>
-              }
-            </ul>
-            <a
-              [href]="getPlanOrderUrl(plan.name, plan.price)"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn rounded-pill w-100 mt-auto py-2 fw-semibold plan-cta"
-            >
-              Get Started on WhatsApp
-            </a>
-          </div>
-        </div>
-      }
     </div>
   </div>
 </section>
@@ -375,30 +253,30 @@
 <section class="py-5">
   <div class="container">
     <div class="text-center mb-4 mb-lg-5">
-      <span class="eyebrow d-inline-block text-uppercase fw-bold mb-1">4.9 ★ Average Rating</span>
-      <h2 class="section-heading font-display fw-bold">Loved by Families Everywhere</h2>
+      <!-- <span class="eyebrow d-inline-block text-uppercase fw-bold mb-1">4.9 ★ Average Rating</span> -->
+      <app-ornate-heading title="Loved by Families Everywhere" />
     </div>
 
     <div class="row row-cols-1 row-cols-md-3 g-3 g-md-4">
       @for (review of reviews; track review.name) {
-        <div class="col">
-          <div class="card h-100 rounded-4 border p-4 shadow-sm">
-            <div class="d-flex align-items-center gap-3 mb-3">
-              <div class="review-avatar rounded-circle d-grid fw-bold text-white flex-shrink-0">
-                {{ authorInitials(review.name) }}
-              </div>
-              <div>
-                <strong class="d-block small">{{ review.name }}</strong>
-                <span class="small text-muted">{{ review.city }}</span>
-              </div>
+      <div class="col">
+        <div class="card h-100 rounded-4 border p-4 shadow-sm">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="review-avatar rounded-circle d-grid fw-bold text-white flex-shrink-0">
+              {{ authorInitials(review.name) }}
             </div>
-            <div class="review-stars mb-2" aria-label="5 out of 5 stars">★★★★★</div>
-            <p class="small text-secondary lh-base flex-grow-1">“{{ review.quote }}”</p>
             <div>
-              <span class="badge rounded-pill lang-pill">{{ review.event }}</span>
+              <strong class="d-block small">{{ review.name }}</strong>
+              <span class="small text-muted">{{ review.city }}</span>
             </div>
           </div>
+          <div class="review-stars mb-2" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="small text-secondary lh-base flex-grow-1">“{{ review.quote }}”</p>
+          <div>
+            <span class="badge rounded-pill lang-pill">{{ review.event }}</span>
+          </div>
         </div>
+      </div>
       }
     </div>
   </div>
@@ -410,28 +288,26 @@
     <div class="row justify-content-center">
       <div class="col-12 col-lg-9">
         <div class="text-center mb-4">
-          <span class="eyebrow d-inline-block text-uppercase fw-bold mb-1">Studio Support</span>
-          <h2 class="section-heading font-display fw-bold">Frequently Asked Questions</h2>
+          <!-- <span class="eyebrow d-inline-block text-uppercase fw-bold mb-1">Studio Support</span> -->
+          <app-ornate-heading title="Frequently Asked Questions" />
         </div>
 
-        <div class="accordion accordion-flush d-flex flex-column gap-2">
-          @for (item of faqs; track item.id) {
-            <div class="accordion-item border rounded-3 overflow-hidden">
-              <h3 class="accordion-header">
-                <button
-                  type="button"
-                  class="accordion-button fw-semibold"
-                  [class.collapsed]="openFaqId() !== item.id"
-                  [attr.aria-expanded]="openFaqId() === item.id"
-                  (click)="toggleFaq(item.id)"
-                >
-                  {{ item.question }}
-                </button>
-              </h3>
-              @if (openFaqId() === item.id) {
-                <div class="accordion-body small text-muted lh-lg pt-0">{{ item.answer }}</div>
-              }
+        <div ngbAccordion [closeOthers]="true" class="accordion-flush d-flex flex-column gap-2">
+          @for (item of faqs; track item.id; let isFirst = $first) {
+          <div [ngbAccordionItem]="item.id" [collapsed]="!isFirst" class="border rounded-3 overflow-hidden">
+            <h3 ngbAccordionHeader>
+              <button type="button" ngbAccordionButton class="fw-semibold">
+                {{ item.question }}
+              </button>
+            </h3>
+            <div ngbAccordionCollapse>
+              <div ngbAccordionBody>
+                <ng-template>
+                  <p class="small text-muted lh-lg mb-0">{{ item.answer }}</p>
+                </ng-template>
+              </div>
             </div>
+          </div>
           }
         </div>
       </div>
@@ -453,8 +329,9 @@
         </div>
         <div class="col-12 col-lg-4 d-grid d-sm-flex justify-content-sm-center justify-content-lg-end">
           <a [href]="generalWhatsAppUrl" target="_blank" rel="noopener noreferrer"
-            class="btn btn-brand-whatsapp rounded-pill px-4 py-2 fw-semibold">
-            Chat With Designer Now
+            class="btn btn-brand-whatsapp rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center justify-content-center gap-2">
+            <i class="fa-brands fa-whatsapp fs-5" aria-hidden="true"></i>
+            <span>Chat With Designer Now</span>
           </a>
         </div>
       </div>
@@ -464,92 +341,110 @@
 
 <!-- Template Preview Modal -->
 @if (selectedTemplate(); as item) {
-  <div class="modal d-block modal-backdrop-custom" (click)="closePreview()" role="dialog" aria-modal="true"
-    [attr.aria-label]="item.title">
-    <div class="modal-dialog modal-dialog-centered modal-lg" (click)="$event.stopPropagation()">
-      <div class="modal-content rounded-4 border-0 shadow-lg p-3 p-md-4 position-relative">
-        <button type="button" class="btn-close position-absolute top-0 end-0 m-3 z-2" aria-label="Close preview"
-          (click)="closePreview()"></button>
+<div class="modal d-block modal-backdrop-custom" (click)="closePreview()" role="dialog" aria-modal="true"
+  [attr.aria-label]="item.title">
+  <div class="modal-dialog modal-dialog-centered modal-lg" (click)="$event.stopPropagation()">
+    <div class="modal-content rounded-4 border-0 shadow-lg p-3 p-md-4 position-relative">
+      <button type="button" class="btn-close position-absolute top-0 end-0 m-3 z-2" aria-label="Close preview"
+        (click)="closePreview()"></button>
 
-        <div class="row g-4 align-items-center">
-          <div class="col-12 col-md-5">
-            <div
-              class="modal-phone-preview position-relative rounded-4 p-3 d-flex flex-column justify-content-between text-center"
-              [style.background]="'linear-gradient(155deg, ' + item.palette.bgFrom + ', ' + item.palette.bgTo + ')'"
-              [style.color]="item.palette.text"
-            >
-              <div class="thumb-arch-border position-absolute" [style.borderColor]="item.palette.accent + '66'"></div>
-              <span class="badge rounded-pill format-badge align-self-start position-relative z-1">{{ item.durationOrPages }}</span>
-              <div class="position-relative z-1 py-4">
-                <span class="art-eyebrow d-block text-uppercase fw-bold mb-1" [style.color]="item.palette.accent">
-                  {{ item.sampleHeadline }}
-                </span>
-                <h3 class="font-script fs-1 lh-1 mb-1">{{ item.sampleCoupleOrHost }}</h3>
-                <p class="small opacity-75 mb-0">{{ item.sampleDate }}</p>
+      <div class="row g-4 align-items-stretch">
+        <div class="col-12 col-md-5 d-flex flex-column gap-3">
+          <div
+            class="modal-phone-preview position-relative rounded-4 p-3 d-flex flex-column justify-content-between text-center flex-grow-1"
+            [style.background]="'linear-gradient(155deg, ' + item.palette.bgFrom + ', ' + item.palette.bgTo + ')'"
+            [style.color]="item.palette.text">
+            <div class="thumb-arch-border position-absolute" [style.borderColor]="item.palette.accent + '66'"></div>
+            <div class="d-flex justify-content-between align-items-center gap-2 position-relative z-1">
+              <span class="badge rounded-pill format-badge">{{ item.durationOrPages }}</span>
+              @if (item.badge) {
+              <span class="badge rounded-pill highlight-badge">{{ item.badge }}</span>
+              }
+            </div>
+            <div class="position-relative z-1 py-4">
+              <span class="art-eyebrow d-block text-uppercase fw-bold mb-1" [style.color]="item.palette.accent">
+                {{ item.sampleHeadline }}
+              </span>
+              <h3 class="font-script fs-1 lh-1 mb-1">{{ item.sampleCoupleOrHost }}</h3>
+              <p class="small opacity-75 mb-0">{{ item.sampleDate }}</p>
+            </div>
+            <small class="opacity-75 position-relative z-1">Sample Layout Preview • Watermark-Free Final</small>
+          </div>
+
+          <div class="modal-palette-card rounded-3 px-3 py-2 d-flex align-items-center justify-content-between gap-2">
+            <div class="min-w-0">
+              <span class="d-block text-uppercase fw-bold modal-meta-label">Theme Palette</span>
+              <span class="small fw-medium text-truncate d-block">{{ item.themeStyle }}</span>
+            </div>
+            <div class="d-flex align-items-center gap-1 flex-shrink-0" aria-hidden="true">
+              <span class="palette-swatch rounded-circle" [style.backgroundColor]="item.palette.bgFrom"></span>
+              <span class="palette-swatch rounded-circle" [style.backgroundColor]="item.palette.bgTo"></span>
+              <span class="palette-swatch rounded-circle" [style.backgroundColor]="item.palette.accent"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-7 d-flex flex-column">
+          <div class="d-flex flex-wrap align-items-center gap-2 pe-4">
+            <span class="small fw-bold brand-text-primary">{{ item.categoryLabel }} • {{ item.format }}</span>
+          </div>
+          <h3 class="font-display fw-bold mt-1 mb-2 pe-4">{{ item.title }}</h3>
+
+          <div class="modal-theme-box rounded-3 p-3 mb-3" [style.borderLeftColor]="item.palette.accent">
+            <span class="d-block text-uppercase fw-bold modal-meta-label mb-1">About This Theme</span>
+            <p class="small text-secondary mb-0 lh-base">{{ item.description }}</p>
+          </div>
+
+          <div class="d-flex align-items-baseline gap-2 mb-3">
+            <span class="fs-4 fw-bold">₹{{ item.price }}</span>
+            <span class="small text-muted text-decoration-line-through">₹{{ item.originalPrice }}</span>
+            <span class="badge rounded-pill text-bg-success bg-opacity-10 text-success">
+              {{ discountPercent(item) }}% OFF
+            </span>
+          </div>
+
+          <div class="form-check mb-3">
+            <input id="voiceoverCheck" class="form-check-input" type="checkbox" [checked]="includeVoiceover()"
+              (change)="includeVoiceover.set($any($event.target).checked)" />
+            <label class="form-check-label small" for="voiceoverCheck">
+              Add human voiceover narration (optional add-on)
+            </label>
+          </div>
+
+          <div class="mb-4">
+            <span class="d-block text-uppercase fw-bold modal-meta-label mb-2">Included Features</span>
+            <div class="row row-cols-1 row-cols-sm-2 g-2">
+              @for (del of item.deliverables; track del) {
+              <div class="col">
+                <div class="modal-feature-item rounded-3 px-2 py-2 d-flex align-items-center gap-2 h-100 small">
+                  <span
+                    class="feature-check rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0"
+                    aria-hidden="true">✓</span>
+                  <span class="lh-sm">{{ del }}</span>
+                </div>
               </div>
-              <small class="opacity-75 position-relative z-1">Sample Layout Preview • Watermark-Free Final</small>
+              }
             </div>
           </div>
 
-          <div class="col-12 col-md-7">
-            <span class="small fw-bold brand-text-primary">{{ item.categoryLabel }} • {{ item.format }}</span>
-            <h3 class="font-display fw-bold mt-1 mb-2">{{ item.title }}</h3>
-            <p class="small text-muted">{{ item.description }}</p>
-
-            <div class="d-flex align-items-baseline gap-2 mb-3">
-              <span class="fs-4 fw-bold">₹{{ item.price }}</span>
-              <span class="small text-muted text-decoration-line-through">₹{{ item.originalPrice }}</span>
-              <span class="badge rounded-pill text-bg-success bg-opacity-10 text-success">
-                {{ discountPercent(item) }}% OFF
-              </span>
+          <div class="row g-2 mt-auto">
+            <div class="col-12 col-sm-6">
+              <a [href]="getOrderUrl(item, true)" target="_blank" rel="noopener noreferrer"
+                class="btn btn-brand-primary rounded-pill w-100 py-2 fw-semibold">
+                Order Now →
+              </a>
             </div>
-
-            <div class="mb-3">
-              <label class="d-block fw-semibold mb-2 small">Select Language</label>
-              <div class="d-flex flex-wrap gap-2">
-                @for (lang of item.languages; track lang) {
-                  <button
-                    type="button"
-                    class="btn btn-sm rounded-pill px-3 format-chip"
-                    [class.is-active]="selectedLanguage() === lang"
-                    (click)="selectedLanguage.set(lang)"
-                  >
-                    {{ lang }}
-                  </button>
-                }
-              </div>
+            <div class="col-12 col-sm-6">
+              <a [href]="getShareUrl(item)" target="_blank" rel="noopener noreferrer"
+                class="btn btn-brand-whatsapp rounded-pill w-100 py-2 fw-semibold d-inline-flex align-items-center justify-content-center gap-2">
+                <i class="fa-brands fa-whatsapp fs-5" aria-hidden="true"></i>
+                <span>Share on WhatsApp</span>
+              </a>
             </div>
-
-            <div class="form-check mb-3">
-              <input
-                id="voiceoverCheck"
-                class="form-check-input"
-                type="checkbox"
-                [checked]="includeVoiceover()"
-                (change)="includeVoiceover.set($any($event.target).checked)"
-              />
-              <label class="form-check-label small" for="voiceoverCheck">
-                Add human voiceover narration (optional add-on)
-              </label>
-            </div>
-
-            <ul class="list-unstyled d-flex flex-column gap-1 small text-secondary mb-4">
-              @for (del of item.deliverables; track del) {
-                <li>✓ {{ del }}</li>
-              }
-            </ul>
-
-            <a
-              [href]="getOrderUrl(item, true)"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-brand-whatsapp rounded-pill w-100 py-2 fw-semibold"
-            >
-              Customize &amp; Order on WhatsApp →
-            </a>
           </div>
         </div>
       </div>
     </div>
   </div>
+</div>
 }

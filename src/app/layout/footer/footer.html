@@ -25,7 +25,7 @@
         <ul class="footer-links list-unstyled d-flex flex-column gap-2 mb-0">
           @for (item of categoryLinks; track item.slug) {
             <li>
-              <a class="text-decoration-none" [routerLink]="['/']" [queryParams]="{ category: item.slug }">{{ item.label }}</a>
+              <a class="text-decoration-none" href="#catalog">{{ item.label }}</a>
             </li>
           }
         </ul>
@@ -36,7 +36,7 @@
         <ul class="footer-links list-unstyled d-flex flex-column gap-2 mb-0">
           @for (item of ceremonyLinks; track item.slug) {
             <li>
-              <a class="text-decoration-none" [routerLink]="['/']" [queryParams]="{ category: item.slug }">{{ item.label }}</a>
+              <a class="text-decoration-none" href="#catalog">{{ item.label }}</a>
             </li>
           }
         </ul>
@@ -45,14 +45,15 @@
       <div class="col-12 col-md-4 col-lg-3">
         <h4 class="footer-heading text-uppercase fw-bold small mb-3">Quick Support</h4>
         <ul class="footer-links list-unstyled d-flex flex-column gap-2 mb-3">
+          <li><a class="text-decoration-none" href="#catalog">Signature Gallery</a></li>
           <li><a class="text-decoration-none" href="#how-it-works">How It Works</a></li>
-          <li><a class="text-decoration-none" href="#pricing">Packages &amp; Pricing</a></li>
           <li><a class="text-decoration-none" href="#faq">FAQs &amp; Turnaround</a></li>
         </ul>
         <div class="d-grid d-sm-inline-block">
           <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer"
-            class="btn btn-brand-whatsapp rounded-pill px-4 py-2 fw-semibold">
-            Chat With Us on WhatsApp
+            class="btn btn-brand-whatsapp rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center justify-content-center gap-2">
+            <i class="fa-brands fa-whatsapp fs-5" aria-hidden="true"></i>
+            <span>Chat With Us on WhatsApp</span>
           </a>
         </div>
       </div>

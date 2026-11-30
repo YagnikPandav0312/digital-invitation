@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
-import { Header } from './header/header';
+import { RouterOutlet } from '@angular/router';
 import { Footer } from './footer/footer';
-import { RouterModule } from '@angular/router';
+import { Header } from './header/header';
 
 @Component({
-  imports: [Header, Footer, RouterModule],
+  imports: [Header, Footer, RouterOutlet],
   selector: 'app-main',
-  styleUrl: './layout.scss',
   templateUrl: './layout.html',
 })
-export class Layout { }
+export class Layout {}
