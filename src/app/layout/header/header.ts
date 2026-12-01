@@ -5,6 +5,7 @@ import { buildWhatsAppUrl } from '../../shared/whatsapp';
 export interface NavItem {
   label: string;
   slug: string;
+  link: string
 }
 
 @Component({
@@ -17,18 +18,18 @@ export class Header {
   private readonly elementRef = inject(ElementRef<HTMLElement>);
 
   readonly navItems: readonly NavItem[] = [
-    { label: 'Wedding', slug: 'wedding' },
-    { label: 'Birthday', slug: 'birthday' },
-    { label: 'Baby Shower', slug: 'baby-shower' },
-    { label: 'Engagement', slug: 'engagement' },
+    { label: 'Wedding', slug: 'wedding', link: 'wedding' },
+    { label: 'Birthday', slug: 'birthday', link: 'birthday' },
+    { label: 'Baby Shower', slug: 'baby-shower', link: 'baby-shower' },
+    { label: 'Engagement', slug: 'engagement', link: 'engagement' },
   ];
 
   readonly otherItems: readonly NavItem[] = [
-    { label: 'Housewarming', slug: 'housewarming' },
-    { label: 'Anniversary', slug: 'anniversary' },
-    { label: 'Naming Ceremony', slug: 'naming-ceremony' },
-    { label: 'Save The Date', slug: 'save-the-date' },
-    { label: 'Festive & Corporate', slug: 'festive-corporate' },
+    { label: 'Housewarming', slug: 'housewarming', link: '' },
+    { label: 'Anniversary', slug: 'anniversary', link: '' },
+    { label: 'Naming Ceremony', slug: 'naming-ceremony', link: '' },
+    { label: 'Save The Date', slug: 'save-the-date', link: '' },
+    { label: 'Festive & Corporate', slug: 'festive-corporate', link: '' },
   ];
 
   readonly whatsappUrl = buildWhatsAppUrl('Hello MyPrachar Invitation');

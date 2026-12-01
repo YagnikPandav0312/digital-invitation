@@ -1,9 +1,10 @@
 <header class="site-header sticky-top w-100 border-bottom">
   <div class="container d-flex align-items-center justify-content-between gap-3 header-inner">
     <!-- Brand Logo -->
-    <a class="d-inline-flex align-items-center gap-2 text-decoration-none flex-shrink-0 user-select-none"
-      routerLink="/" aria-label="MyPrachar Invitation Home" (click)="closeAllMenus()">
-      <svg class="brand-mark d-block" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <a class="d-inline-flex align-items-center gap-2 text-decoration-none flex-shrink-0 user-select-none" routerLink="/"
+      aria-label="MyPrachar Invitation Home" (click)="closeAllMenus()">
+      <svg class="brand-mark d-block" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true">
         <path d="M11 6L24 14.5L22 39L5 34.5L11 6Z" fill="#9D174D" />
         <path d="M24 14.5L47 21L41 37L23.5 34.5L24 14.5Z" fill="#D4A043" />
         <path d="M27.5 34.5L35 35.5L39 43.5C39.6 44.7 38.7 46 37.3 46H34.5C33.6 46 32.8 45.5 32.4 44.7L27.5 34.5Z"
@@ -12,7 +13,8 @@
       </svg>
 
       <span class="d-inline-flex align-items-baseline lh-1">
-        <span class="font-display fs-4 fw-bold text-dark">Digital</span><span class="font-script brand-script">Invitation</span>
+        <span class="font-display fs-4 fw-bold text-dark">Digital</span><span
+          class="font-script brand-script">Invitation</span>
       </span>
     </a>
 
@@ -22,7 +24,7 @@
         <ul class="d-flex align-items-center gap-4 list-unstyled m-0 p-0">
           @for (item of navItems; track item.slug) {
           <li class="position-relative">
-            <a class="nav-link header-nav-link px-1 py-2 text-nowrap" href="#catalog"
+            <a class="nav-link header-nav-link px-1 py-2 text-nowrap" [routerLink]="item.link"
               (click)="closeAllMenus()">
               {{ item.label }}
             </a>
@@ -42,7 +44,8 @@
             </button>
 
             @if (isOtherOpen()) {
-            <ul class="header-dropdown-menu position-absolute top-100 end-0 mt-2 py-2 list-unstyled bg-white border rounded-3 shadow-lg"
+            <ul
+              class="header-dropdown-menu position-absolute top-100 end-0 mt-2 py-2 list-unstyled bg-white border rounded-3 shadow-lg"
               role="menu">
               @for (subItem of otherItems; track subItem.slug) {
               <li role="none">
@@ -70,11 +73,13 @@
       class="btn btn-outline-secondary d-inline-flex d-lg-none align-items-center justify-content-center p-2 rounded-3"
       [attr.aria-expanded]="isMobileMenuOpen()" aria-label="Toggle navigation menu" (click)="toggleMobileMenu()">
       @if (isMobileMenuOpen()) {
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        aria-hidden="true">
         <path d="M6 6L18 18M18 6L6 18" stroke-linecap="round" />
       </svg>
       } @else {
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        aria-hidden="true">
         <path d="M4 7H20M4 12H20M4 17H20" stroke-linecap="round" />
       </svg>
       }
