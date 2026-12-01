@@ -69,14 +69,14 @@
     <div class="row g-3">
       @for (cat of categories; track cat.slug; let isLast = $last) {
       <div [class]="isLast ? 'col-12 col-lg' : 'col-6 col-lg'">
-        <div
-          class="category-pill-card w-100 h-100 d-flex flex-column align-items-center justify-content-center text-center gap-3 p-4 rounded-4 border position-relative overflow-hidden"
+        <a [routerLink]="'/' + cat.slug"
+          class="category-pill-card text-decoration-none w-100 h-100 d-flex flex-column align-items-center justify-content-center text-center gap-3 p-4 rounded-4 border position-relative overflow-hidden"
           [style.--cat-accent]="cat.accent">
           <span class="cat-icon rounded-circle d-grid flex-shrink-0 position-relative z-1">
             {{ cat.icon }}
           </span>
           <strong class="cat-title font-display fw-bold mb-0 position-relative z-1">{{ cat.label }}</strong>
-        </div>
+        </a>
       </div>
       }
     </div>
@@ -108,7 +108,7 @@
               <div
                 class="invite-thumb rounded-3 position-relative d-flex flex-column justify-content-between p-3 overflow-hidden"
                 [style.background]="'linear-gradient(155deg, ' + item.palette.bgFrom + ', ' + item.palette.bgTo + ')'"
-                [style.color]="item.palette.text" (click)="openPreview(item)">
+                [style.color]="item.palette.text" (click)="openCategoryCard(group.slug, item)">
                 <div class="thumb-arch-border position-absolute" [style.borderColor]="item.palette.accent + '55'"></div>
 
                 <div class="position-relative z-1">
@@ -124,16 +124,10 @@
                   <h4 class="font-script fs-2 lh-1 mb-1">{{ item.sampleCoupleOrHost }}</h4>
                   <p class="small opacity-75 mb-0">{{ item.sampleDate }}</p>
                 </div>
-
-                <div
-                  class="thumb-play-overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center gap-2 text-white fw-semibold small">
-                  <span class="play-circle rounded-circle d-grid">▶</span>
-                  <span>Preview Template</span>
-                </div>
               </div>
 
               <div class="pt-3 px-1 pb-1 d-flex flex-column flex-grow-1">
-                <h4 class="invite-card-title font-display fw-bold mb-3" (click)="openPreview(item)">
+                <h4 class="invite-card-title font-display fw-bold mb-3" (click)="openCategoryCard(group.slug, item)">
                   {{ item.title }}
                 </h4>
 
@@ -144,8 +138,7 @@
                   </div>
 
                   <a [href]="getShareUrl(item)" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-sm btn-share-outline rounded-2 px-2 py-1 fw-medium d-inline-flex align-items-center gap-1 flex-shrink-0"
-                    (click)="$event.stopPropagation()">
+                    class="btn btn-sm btn-share-outline rounded-2 px-2 py-1 fw-medium d-inline-flex align-items-center gap-1 flex-shrink-0">
                     <i class="fa-solid fa-share" aria-hidden="true"></i>
                     <span>Share</span>
                   </a>
@@ -253,31 +246,41 @@
 <section class="py-5">
   <div class="container">
     <div class="text-center mb-4 mb-lg-5">
-      <!-- <span class="eyebrow d-inline-block text-uppercase fw-bold mb-1">4.9 ★ Average Rating</span> -->
       <app-ornate-heading title="Loved by Families Everywhere" />
     </div>
 
-    <div class="row row-cols-1 row-cols-md-3 g-3 g-md-4">
-      @for (review of reviews; track review.name) {
-      <div class="col">
-        <div class="card h-100 rounded-4 border p-4 shadow-sm">
-          <div class="d-flex align-items-center gap-3 mb-3">
-            <div class="review-avatar rounded-circle d-grid fw-bold text-white flex-shrink-0">
-              {{ authorInitials(review.name) }}
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10">
+        <ngb-carousel class="testimonial-carousel" [interval]="5000" [pauseOnHover]="true"
+          [showNavigationArrows]="false" [showNavigationIndicators]="true">
+          @for (slide of reviewSlides; track $index) {
+          <ng-template ngbSlide>
+            <div class="row row-cols-1 row-cols-md-2 g-3 g-md-4 px-1 py-2">
+              @for (review of slide; track review.name) {
+              <div class="col">
+                <div class="card h-100 rounded-4 border p-4 shadow-sm">
+                  <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="review-avatar rounded-circle d-grid fw-bold text-white flex-shrink-0">
+                      {{ authorInitials(review.name) }}
+                    </div>
+                    <div>
+                      <strong class="d-block small">{{ review.name }}</strong>
+                      <span class="small text-muted">{{ review.city }}</span>
+                    </div>
+                  </div>
+                  <div class="review-stars mb-2" aria-label="5 out of 5 stars">★★★★★</div>
+                  <p class="small text-secondary lh-base flex-grow-1">“{{ review.quote }}”</p>
+                  <div>
+                    <span class="badge rounded-pill lang-pill">{{ review.event }}</span>
+                  </div>
+                </div>
+              </div>
+              }
             </div>
-            <div>
-              <strong class="d-block small">{{ review.name }}</strong>
-              <span class="small text-muted">{{ review.city }}</span>
-            </div>
-          </div>
-          <div class="review-stars mb-2" aria-label="5 out of 5 stars">★★★★★</div>
-          <p class="small text-secondary lh-base flex-grow-1">“{{ review.quote }}”</p>
-          <div>
-            <span class="badge rounded-pill lang-pill">{{ review.event }}</span>
-          </div>
-        </div>
+          </ng-template>
+          }
+        </ngb-carousel>
       </div>
-      }
     </div>
   </div>
 </section>
@@ -338,113 +341,3 @@
     </div>
   </div>
 </section>
-
-<!-- Template Preview Modal -->
-@if (selectedTemplate(); as item) {
-<div class="modal d-block modal-backdrop-custom" (click)="closePreview()" role="dialog" aria-modal="true"
-  [attr.aria-label]="item.title">
-  <div class="modal-dialog modal-dialog-centered modal-lg" (click)="$event.stopPropagation()">
-    <div class="modal-content rounded-4 border-0 shadow-lg p-3 p-md-4 position-relative">
-      <button type="button" class="btn-close position-absolute top-0 end-0 m-3 z-2" aria-label="Close preview"
-        (click)="closePreview()"></button>
-
-      <div class="row g-4 align-items-stretch">
-        <div class="col-12 col-md-5 d-flex flex-column gap-3">
-          <div
-            class="modal-phone-preview position-relative rounded-4 p-3 d-flex flex-column justify-content-between text-center flex-grow-1"
-            [style.background]="'linear-gradient(155deg, ' + item.palette.bgFrom + ', ' + item.palette.bgTo + ')'"
-            [style.color]="item.palette.text">
-            <div class="thumb-arch-border position-absolute" [style.borderColor]="item.palette.accent + '66'"></div>
-            <div class="d-flex justify-content-between align-items-center gap-2 position-relative z-1">
-              <span class="badge rounded-pill format-badge">{{ item.durationOrPages }}</span>
-              @if (item.badge) {
-              <span class="badge rounded-pill highlight-badge">{{ item.badge }}</span>
-              }
-            </div>
-            <div class="position-relative z-1 py-4">
-              <span class="art-eyebrow d-block text-uppercase fw-bold mb-1" [style.color]="item.palette.accent">
-                {{ item.sampleHeadline }}
-              </span>
-              <h3 class="font-script fs-1 lh-1 mb-1">{{ item.sampleCoupleOrHost }}</h3>
-              <p class="small opacity-75 mb-0">{{ item.sampleDate }}</p>
-            </div>
-            <small class="opacity-75 position-relative z-1">Sample Layout Preview • Watermark-Free Final</small>
-          </div>
-
-          <div class="modal-palette-card rounded-3 px-3 py-2 d-flex align-items-center justify-content-between gap-2">
-            <div class="min-w-0">
-              <span class="d-block text-uppercase fw-bold modal-meta-label">Theme Palette</span>
-              <span class="small fw-medium text-truncate d-block">{{ item.themeStyle }}</span>
-            </div>
-            <div class="d-flex align-items-center gap-1 flex-shrink-0" aria-hidden="true">
-              <span class="palette-swatch rounded-circle" [style.backgroundColor]="item.palette.bgFrom"></span>
-              <span class="palette-swatch rounded-circle" [style.backgroundColor]="item.palette.bgTo"></span>
-              <span class="palette-swatch rounded-circle" [style.backgroundColor]="item.palette.accent"></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-7 d-flex flex-column">
-          <div class="d-flex flex-wrap align-items-center gap-2 pe-4">
-            <span class="small fw-bold brand-text-primary">{{ item.categoryLabel }} • {{ item.format }}</span>
-          </div>
-          <h3 class="font-display fw-bold mt-1 mb-2 pe-4">{{ item.title }}</h3>
-
-          <div class="modal-theme-box rounded-3 p-3 mb-3" [style.borderLeftColor]="item.palette.accent">
-            <span class="d-block text-uppercase fw-bold modal-meta-label mb-1">About This Theme</span>
-            <p class="small text-secondary mb-0 lh-base">{{ item.description }}</p>
-          </div>
-
-          <div class="d-flex align-items-baseline gap-2 mb-3">
-            <span class="fs-4 fw-bold">₹{{ item.price }}</span>
-            <span class="small text-muted text-decoration-line-through">₹{{ item.originalPrice }}</span>
-            <span class="badge rounded-pill text-bg-success bg-opacity-10 text-success">
-              {{ discountPercent(item) }}% OFF
-            </span>
-          </div>
-
-          <div class="form-check mb-3">
-            <input id="voiceoverCheck" class="form-check-input" type="checkbox" [checked]="includeVoiceover()"
-              (change)="includeVoiceover.set($any($event.target).checked)" />
-            <label class="form-check-label small" for="voiceoverCheck">
-              Add human voiceover narration (optional add-on)
-            </label>
-          </div>
-
-          <div class="mb-4">
-            <span class="d-block text-uppercase fw-bold modal-meta-label mb-2">Included Features</span>
-            <div class="row row-cols-1 row-cols-sm-2 g-2">
-              @for (del of item.deliverables; track del) {
-              <div class="col">
-                <div class="modal-feature-item rounded-3 px-2 py-2 d-flex align-items-center gap-2 h-100 small">
-                  <span
-                    class="feature-check rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0"
-                    aria-hidden="true">✓</span>
-                  <span class="lh-sm">{{ del }}</span>
-                </div>
-              </div>
-              }
-            </div>
-          </div>
-
-          <div class="row g-2 mt-auto">
-            <div class="col-12 col-sm-6">
-              <a [href]="getOrderUrl(item, true)" target="_blank" rel="noopener noreferrer"
-                class="btn btn-brand-primary rounded-pill w-100 py-2 fw-semibold">
-                Order Now →
-              </a>
-            </div>
-            <div class="col-12 col-sm-6">
-              <a [href]="getShareUrl(item)" target="_blank" rel="noopener noreferrer"
-                class="btn btn-brand-whatsapp rounded-pill w-100 py-2 fw-semibold d-inline-flex align-items-center justify-content-center gap-2">
-                <i class="fa-brands fa-whatsapp fs-5" aria-hidden="true"></i>
-                <span>Share on WhatsApp</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-}

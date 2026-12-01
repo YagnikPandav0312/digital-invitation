@@ -1,5 +1,6 @@
-import { Component, computed, HostListener, signal } from '@angular/core';
-import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
+import { Component, computed, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { NgbAccordionModule, NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
 import {
   CATEGORIES,
   CUSTOMER_REVIEWS,
@@ -8,27 +9,29 @@ import {
   InvitationTemplate,
   PROCESS_STEPS,
 } from '../../data/invitation-catalog.data';
-import { buildWhatsAppShareUrl, buildWhatsAppUrl } from '../../shared/whatsapp';
+import { buildTemplateShareUrl, buildWhatsAppUrl } from '../../shared/whatsapp';
 import { OrnateHeading } from '../../shared/ornate-heading/ornate-heading';
 
 @Component({
-  imports: [NgbAccordionModule, OrnateHeading],
-  selector: 'app-layout',
+  imports: [RouterLink, NgbAccordionModule, NgbCarouselModule, OrnateHeading],
+  selector: 'app-main',
   styleUrl: './main.scss',
   templateUrl: './main.html',
 })
 export class Main {
+  private readonly router = inject(Router);
   readonly categories = CATEGORIES;
   readonly templates = INVITATION_TEMPLATES;
   readonly processSteps = PROCESS_STEPS;
   readonly reviews = CUSTOMER_REVIEWS;
+  readonly reviewSlides = Array.from(
+    { length: Math.ceil(this.reviews.length / 2) },
+    (_, i) => this.reviews.slice(i * 2, i * 2 + 2)
+  );
   readonly faqs = FAQ_ITEMS;
 
   readonly initialCategoryLimit = 4;
   readonly expandedCategories = signal<ReadonlySet<string>>(new Set());
-
-  readonly selectedTemplate = signal<InvitationTemplate | null>(null);
-  readonly includeVoiceover = signal(false);
 
   private readonly mainCategorySlugs = new Set(['wedding', 'birthday', 'baby-shower', 'engagement']);
 
@@ -66,19 +69,6 @@ export class Main {
     });
   }
 
-  openPreview(template: InvitationTemplate): void {
-    this.selectedTemplate.set(template);
-    this.includeVoiceover.set(false);
-  }
-
-  closePreview(): void {
-    this.selectedTemplate.set(null);
-  }
-
-  discountPercent(item: InvitationTemplate): number {
-    return Math.round(((item.originalPrice - item.price) / item.originalPrice) * 100);
-  }
-
   authorInitials(name: string): string {
     return name
       .split(/\s+/)
@@ -88,29 +78,13 @@ export class Main {
       .join('');
   }
 
-  getOrderUrl(item: InvitationTemplate, withCustomOptions = false): string {
-    const voiceoverNote =
-      withCustomOptions && this.includeVoiceover() ? ' with custom voiceover' : '';
-    const message = `Hello! I'm interested in "${item.title}" (${item.format}, ₹${item.price})${voiceoverNote}. Please share next steps.`;
-    return buildWhatsAppUrl(message);
+  openCategoryCard(categorySlug: string, item: InvitationTemplate): void {
+    this.router.navigate(['/' + categorySlug], {
+      queryParams: { card: item.id },
+    });
   }
 
   getShareUrl(item: InvitationTemplate): string {
-    const pageUrl = typeof window !== 'undefined' ? window.location.href : '';
-    const shareText = [
-      `Check out this "${item.title}" digital invitation (${item.categoryLabel} • ${item.format}) for ₹${item.price}!`,
-      `Theme: ${item.themeStyle}`,
-      pageUrl ? `View here: ${pageUrl}` : '',
-    ]
-      .filter(Boolean)
-      .join('\n');
-    return buildWhatsAppShareUrl(shareText);
-  }
-
-  @HostListener('document:keydown.escape')
-  onEscapeKey(): void {
-    if (this.selectedTemplate()) {
-      this.closePreview();
-    }
+    return buildTemplateShareUrl(item);
   }
 }

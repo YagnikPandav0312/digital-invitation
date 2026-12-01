@@ -673,6 +673,27 @@ export const CUSTOMER_REVIEWS: readonly CustomerReview[] = [
     rating: 5,
     quote: 'They turned our baby’s photos into an adorable hot-air balloon invite. Lightweight file size made sharing across family groups effortless.',
   },
+  {
+    name: 'Riya & Kabir Mehta',
+    city: 'Jaipur, Rajasthan',
+    event: 'Engagement Video Invite',
+    rating: 5,
+    quote: 'Shared our venue and date on WhatsApp and got the first draft the very same evening. Our guests loved the music and gold-arch animation!',
+  },
+  {
+    name: 'Ananya Iyer',
+    city: 'Bengaluru, Karnataka',
+    event: 'Seemantham Invite',
+    rating: 5,
+    quote: 'Needed a bilingual English and Tamil invitation urgently. The studio delivered a watermark-free HD video within 24 hours with zero hassle.',
+  },
+  {
+    name: 'Devansh & Pooja Shah',
+    city: 'Ahmedabad, Gujarat',
+    event: 'Vastu Poojan E-Card',
+    rating: 5,
+    quote: 'The clickable Google Maps link inside the PDF made it super easy for out-of-town relatives to reach our new home on time.',
+  },
 ];
 
 export const FAQ_ITEMS: readonly FaqItem[] = [

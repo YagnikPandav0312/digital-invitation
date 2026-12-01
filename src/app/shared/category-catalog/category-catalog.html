@@ -1,0 +1,186 @@
+<section class="py-4 py-lg-5 surface-silk min-vh-100">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="mb-3 mb-md-4">
+      <ol class="breadcrumb mb-0 small align-items-center">
+        <li class="breadcrumb-item">
+          <a routerLink="/main" class="fw-semibold text-dark text-decoration-none">Home</a>
+        </li>
+        <li class="breadcrumb-item active text-muted" aria-current="page">{{ title() }}</li>
+      </ol>
+    </nav>
+
+    <!-- Category Decorative Banner -->
+    <div class="category-hero-banner position-relative rounded-4 overflow-hidden mb-4 mb-lg-5 px-3 py-4 py-md-5 text-center">
+      <svg class="banner-floral banner-floral-left d-none d-sm-block" viewBox="0 0 180 120" fill="none" aria-hidden="true">
+        <path
+          d="M14 118C34 86 58 62 94 46M36 92C20 82 14 66 20 50C34 62 40 76 36 92ZM58 72C64 52 80 40 100 36C92 54 76 66 58 72ZM76 58C92 66 106 80 112 98C94 92 80 76 76 58Z"
+          stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="116" cy="36" r="3" stroke="currentColor" stroke-width="1.3" />
+      </svg>
+
+      <svg class="banner-floral banner-floral-right d-none d-sm-block" viewBox="0 0 180 120" fill="none" aria-hidden="true">
+        <path
+          d="M14 118C34 86 58 62 94 46M36 92C20 82 14 66 20 50C34 62 40 76 36 92ZM58 72C64 52 80 40 100 36C92 54 76 66 58 72ZM76 58C92 66 106 80 112 98C94 92 80 76 76 58Z"
+          stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="116" cy="36" r="3" stroke="currentColor" stroke-width="1.3" />
+      </svg>
+
+      <h1 class="banner-script-title font-script mb-0 position-relative z-1">{{ title() }}</h1>
+    </div>
+
+    <!-- Selected Card Details -->
+    @if (selectedCard(); as item) {
+    <div class="card detail-spotlight-card rounded-4 border p-3 p-md-4 mb-5 bg-white shadow-sm position-relative">
+      <button type="button" class="btn-close position-absolute top-0 end-0 m-3 z-2" aria-label="Close card details"
+        (click)="clearSelectedCard()"></button>
+
+      <div class="row g-4 align-items-stretch">
+        <div class="col-12 col-md-4">
+          <div
+            class="detail-poster rounded-3 position-relative d-flex flex-column justify-content-between p-3 text-center h-100"
+            [style.background]="'linear-gradient(155deg, ' + item.palette.bgFrom + ', ' + item.palette.bgTo + ')'"
+            [style.color]="item.palette.text">
+            <div class="thumb-arch-border position-absolute" [style.borderColor]="item.palette.accent + '66'"></div>
+
+            <div class="d-flex justify-content-between align-items-center gap-2 position-relative z-1">
+              <span class="badge rounded-pill detail-duration-badge">{{ item.durationOrPages }}</span>
+              @if (item.badge) {
+              <span class="badge rounded-pill highlight-badge px-3 py-2">{{ item.badge }}</span>
+              }
+            </div>
+
+            <div class="position-relative z-1 py-4 my-auto">
+              <span class="art-eyebrow d-block text-uppercase fw-bold mb-1" [style.color]="item.palette.accent">
+                {{ item.sampleHeadline }}
+              </span>
+              <h2 class="font-script display-5 lh-1 mb-2">{{ item.sampleCoupleOrHost }}</h2>
+              <p class="small opacity-75 mb-0">{{ item.sampleDate }}</p>
+            </div>
+
+            <small class="opacity-75 position-relative z-1">{{ item.format }}</small>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-8 d-flex flex-column">
+          <span class="small fw-bold brand-text-primary pe-4">{{ item.categoryLabel }} • {{ item.format }}</span>
+          <h2 class="font-display fw-bold h3 mt-1 mb-2 pe-4">{{ item.title }}</h2>
+
+          <div class="detail-theme-box rounded-3 p-3 mb-3" [style.borderLeftColor]="item.palette.accent">
+            <span class="d-block text-uppercase fw-bold detail-meta-label mb-1">
+              {{ item.themeStyle }}
+            </span>
+            <p class="small text-secondary mb-0 lh-base">{{ item.description }}</p>
+          </div>
+
+          <div class="d-flex align-items-baseline gap-2 mb-3">
+            <span class="fs-3 fw-bold text-dark">₹{{ item.price }}</span>
+            <span class="small text-muted text-decoration-line-through">₹{{ item.originalPrice }}</span>
+          </div>
+
+          <div class="mb-4">
+            <span class="d-block text-uppercase fw-bold detail-meta-label mb-2">Included Features</span>
+            <div class="row row-cols-1 row-cols-sm-2 g-2">
+              @for (del of item.deliverables; track del) {
+              <div class="col">
+                <div class="detail-feature-item rounded-3 px-3 py-2 d-flex align-items-center gap-2 h-100 small">
+                  <span class="detail-feature-check rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0"
+                    aria-hidden="true">✓</span>
+                  <span class="lh-sm">{{ del }}</span>
+                </div>
+              </div>
+              }
+            </div>
+          </div>
+
+          <div class="row g-2 mt-auto">
+            <div class="col-12 col-sm-6">
+              <a [href]="getOrderUrl(item)" target="_blank" rel="noopener noreferrer"
+                class="btn btn-brand-primary rounded-pill w-100 py-2 fw-semibold">
+                Order Now →
+              </a>
+            </div>
+            <div class="col-12 col-sm-6">
+              <a [href]="getShareUrl(item)" target="_blank" rel="noopener noreferrer"
+                class="btn btn-brand-whatsapp rounded-pill w-100 py-2 fw-semibold d-inline-flex align-items-center justify-content-center gap-2">
+                <i class="fa-brands fa-whatsapp fs-5" aria-hidden="true"></i>
+                <span>Share on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+
+    <!-- Section Header + View PDF Cards Toggle -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+      <h2 class="section-heading font-display fw-bold mb-0">{{ sectionTitle() }}</h2>
+
+      <button type="button" class="btn btn-pdf-toggle rounded-pill px-4 py-2 fw-medium"
+        [class.is-active]="pdfOnly()" (click)="togglePdfFilter()">
+        {{ pdfOnly() ? 'View All Cards' : 'View PDF Cards' }}
+      </button>
+    </div>
+
+    <!-- Category Cards Grid -->
+    @if (visibleTemplates().length > 0) {
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 g-md-4">
+      @for (item of visibleTemplates(); track item.id) {
+      <div class="col">
+        <article class="card invite-card h-100 rounded-4 p-2 p-sm-3 bg-white shadow-sm d-flex flex-column"
+          [class.is-selected-card]="selectedCard()?.id === item.id">
+          <div
+            class="invite-thumb rounded-3 position-relative d-flex flex-column justify-content-between p-3 overflow-hidden"
+            [style.background]="'linear-gradient(155deg, ' + item.palette.bgFrom + ', ' + item.palette.bgTo + ')'"
+            [style.color]="item.palette.text" (click)="selectCard(item)">
+            <div class="thumb-arch-border position-absolute" [style.borderColor]="item.palette.accent + '55'"></div>
+
+            <div class="position-relative z-1">
+              @if (item.badge) {
+              <span class="badge rounded-pill highlight-badge px-3 py-2">{{ item.badge }}</span>
+              }
+            </div>
+
+            <div class="thumb-artwork text-center px-2 py-3 my-auto position-relative z-1">
+              <span class="art-eyebrow d-block text-uppercase fw-bold mb-1" [style.color]="item.palette.accent">
+                {{ item.sampleHeadline }}
+              </span>
+              <h3 class="font-script fs-2 lh-1 mb-1">{{ item.sampleCoupleOrHost }}</h3>
+              <p class="small opacity-75 mb-0">{{ item.sampleDate }}</p>
+            </div>
+          </div>
+
+          <div class="pt-3 px-1 pb-1 d-flex flex-column flex-grow-1">
+            <h3 class="invite-card-title font-display fw-bold mb-3" (click)="selectCard(item)">
+              {{ item.title }}
+            </h3>
+
+            <div class="mt-auto d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-baseline gap-2">
+                <span class="fs-5 fw-bold text-dark">₹{{ item.price }}</span>
+                <span class="small text-muted text-decoration-line-through">₹{{ item.originalPrice }}</span>
+              </div>
+
+              <a [href]="getShareUrl(item)" target="_blank" rel="noopener noreferrer"
+                class="btn btn-sm btn-share-outline rounded-2 px-2 py-1 fw-medium d-inline-flex align-items-center gap-1 flex-shrink-0"
+                (click)="$event.stopPropagation()">
+                <i class="fa-solid fa-share" aria-hidden="true"></i>
+                <span>Share</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+      }
+    </div>
+    } @else {
+    <div class="bg-white border rounded-4 p-5 text-center">
+      <p class="fw-semibold mb-2">No PDF cards available in this category yet.</p>
+      <button type="button" class="btn btn-brand-primary rounded-pill px-4" (click)="pdfOnly.set(false)">
+        View All Cards
+      </button>
+    </div>
+    }
+  </div>
+</section>

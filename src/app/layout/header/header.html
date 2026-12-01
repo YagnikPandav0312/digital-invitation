@@ -49,8 +49,8 @@
               role="menu">
               @for (subItem of otherItems; track subItem.slug) {
               <li role="none">
-                <a class="dropdown-link d-block px-3 py-2 text-decoration-none" role="menuitem" href="#catalog"
-                  (click)="closeAllMenus()">
+                <a class="dropdown-link d-block px-3 py-2 text-decoration-none" role="menuitem"
+                  [routerLink]="subItem.link" (click)="closeAllMenus()">
                   {{ subItem.label }}
                 </a>
               </li>
@@ -93,7 +93,7 @@
       <ul class="list-unstyled d-flex flex-column gap-1 mb-3">
         @for (item of navItems; track item.slug) {
         <li>
-          <a class="mobile-nav-link d-block py-2 px-1 text-decoration-none fw-medium" href="#catalog"
+          <a class="mobile-nav-link d-block py-2 px-1 text-decoration-none fw-medium" [routerLink]="item.link"
             (click)="closeAllMenus()">
             {{ item.label }}
           </a>
@@ -116,7 +116,7 @@
           <ul class="mobile-sublist list-unstyled d-flex flex-column gap-1 ps-3 ms-2 my-1">
             @for (subItem of otherItems; track subItem.slug) {
             <li>
-              <a class="mobile-sublink d-block py-2 px-1 text-decoration-none small" href="#catalog"
+              <a class="mobile-sublink d-block py-2 px-1 text-decoration-none small" [routerLink]="subItem.link"
                 (click)="closeAllMenus()">
                 {{ subItem.label }}
               </a>

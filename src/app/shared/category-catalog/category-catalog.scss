@@ -1,0 +1,93 @@
+.breadcrumb-item + .breadcrumb-item::before {
+  content: '›';
+  color: var(--ink-500);
+}
+
+.category-hero-banner {
+  background: linear-gradient(110deg, #fce7f3 0%, #fff7f9 35%, #fffaf5 65%, #fde7ef 100%);
+  border: 1px solid rgba(157, 23, 77, 0.14);
+}
+
+.banner-floral {
+  position: absolute;
+  bottom: 0;
+  width: clamp(130px, 16vw, 180px);
+  height: auto;
+  color: rgba(157, 23, 77, 0.24);
+  pointer-events: none;
+}
+
+.banner-floral-left {
+  left: 16px;
+}
+
+.banner-floral-right {
+  right: 16px;
+  transform: scaleX(-1);
+  color: rgba(212, 160, 67, 0.42);
+}
+
+.banner-script-title {
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  color: var(--brand-primary-mid);
+  line-height: 1.1;
+}
+
+.btn-pdf-toggle {
+  border: 1px solid rgba(27, 17, 23, 0.45);
+  color: var(--ink-900);
+  background: #ffffff;
+  font-size: 0.875rem;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+
+  &:hover,
+  &.is-active {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #ffffff;
+  }
+}
+
+.detail-spotlight-card {
+  border-color: rgba(212, 160, 67, 0.45) !important;
+}
+
+.detail-poster {
+  min-height: 330px;
+}
+
+.detail-duration-badge {
+  background: rgba(17, 24, 39, 0.58);
+}
+
+.detail-meta-label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--brand-primary-mid);
+}
+
+.detail-theme-box {
+  background: var(--surface-silk);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--brand-primary);
+}
+
+.detail-feature-item {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-900);
+}
+
+.detail-feature-check {
+  width: 20px;
+  height: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--brand-blush-soft);
+  color: var(--brand-primary);
+}
+
+.invite-card.is-selected-card {
+  border-color: var(--brand-primary) !important;
+  box-shadow: 0 0 0 2px rgba(157, 23, 77, 0.18) !important;
+}

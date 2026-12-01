@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
+import { CategoryCatalog } from '../../shared/category-catalog/category-catalog';
 
 @Component({
-  imports: [],
+  imports: [CategoryCatalog],
   selector: 'app-birthday',
   styleUrl: './birthday.scss',
   templateUrl: './birthday.html',
