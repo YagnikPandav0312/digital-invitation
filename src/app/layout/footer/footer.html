@@ -1,8 +1,8 @@
-<footer class="site-footer pt-5 pb-4">
-  <div class="container">
-    <div class="row g-4 pb-4 border-bottom border-secondary-subtle">
+<footer class="site-footer position-relative overflow-hidden">
+  <div class="container position-relative z-1">
+    <div class="row g-4 g-lg-5 pb-5">
       <div class="col-12 col-lg-4">
-        <a class="d-inline-flex align-items-center gap-2 text-decoration-none" routerLink="/">
+        <a class="d-inline-flex align-items-center gap-2 text-decoration-none" routerLink="/main">
           <svg class="brand-mark" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M11 6L24 14.5L22 39L5 34.5L11 6Z" fill="#BE185D" />
             <path d="M24 14.5L47 21L41 37L23.5 34.5L24 14.5Z" fill="#E5B95C" />
@@ -11,55 +11,70 @@
             <circle cx="43.5" cy="29.5" r="4.5" fill="#ffffff" />
           </svg>
           <span class="d-inline-flex align-items-baseline lh-1">
-            <span class="font-display fs-4 fw-bold text-white">Digital</span><span class="font-script brand-script">Invitation</span>
+            <span class="font-display fs-3 fw-bold text-white">Digital</span><span
+              class="font-script brand-script">Invitation</span>
           </span>
         </a>
-        <p class="footer-about mt-3 mb-0 small lh-lg">
-          Hand-crafted digital video invitations, custom caricatures, and WhatsApp e-cards designed in 12+ regional
-          languages with fast 24-hour delivery.
+
+        <p class="footer-about mt-3 mb-4 small lh-lg">
+          Bespoke digital wedding videos, caricatures &amp; interactive PDF invitations crafted with grace for your family's happiest milestones.
         </p>
+
+        <div class="d-flex flex-wrap gap-2">
+          @for (badge of highlights; track badge) {
+          <span class="footer-pill rounded-pill px-3 py-1 fw-medium">{{ badge }}</span>
+          }
+        </div>
       </div>
 
-      <div class="col-6 col-md-4 col-lg-3">
-        <h4 class="footer-heading text-uppercase fw-bold small mb-3">Popular Categories</h4>
+      <div class="col-6 col-md-4 col-lg-2">
+        <h4 class="footer-heading text-uppercase fw-bold small mb-3 pb-2">Categories</h4>
         <ul class="footer-links list-unstyled d-flex flex-column gap-2 mb-0">
-          @for (item of categoryLinks; track item.slug) {
-            <li>
-              <a class="text-decoration-none" href="#catalog">{{ item.label }}</a>
-            </li>
+          @for (item of categoryLinks; track item.label) {
+          <li>
+            <a class="text-decoration-none d-inline-block" [routerLink]="item.link">{{ item.label }}</a>
+          </li>
           }
         </ul>
       </div>
 
-      <div class="col-6 col-md-4 col-lg-2">
-        <h4 class="footer-heading text-uppercase fw-bold small mb-3">Ceremonies</h4>
+      <div class="col-6 col-md-4 col-lg-3">
+        <h4 class="footer-heading text-uppercase fw-bold small mb-3 pb-2">Ceremonies</h4>
         <ul class="footer-links list-unstyled d-flex flex-column gap-2 mb-0">
-          @for (item of ceremonyLinks; track item.slug) {
-            <li>
-              <a class="text-decoration-none" href="#catalog">{{ item.label }}</a>
-            </li>
+          @for (item of ceremonyLinks; track item.label) {
+          <li>
+            <a class="text-decoration-none d-inline-block" [routerLink]="item.link">{{ item.label }}</a>
+          </li>
           }
         </ul>
       </div>
 
       <div class="col-12 col-md-4 col-lg-3">
-        <h4 class="footer-heading text-uppercase fw-bold small mb-3">Quick Support</h4>
+        <h4 class="footer-heading text-uppercase fw-bold small mb-3 pb-2">Quick Support</h4>
         <ul class="footer-links list-unstyled d-flex flex-column gap-2 mb-3">
-          <li><a class="text-decoration-none" href="#catalog">Signature Gallery</a></li>
-          <li><a class="text-decoration-none" href="#how-it-works">How It Works</a></li>
-          <li><a class="text-decoration-none" href="#faq">FAQs &amp; Turnaround</a></li>
+          @for (item of supportLinks; track item.fragment) {
+          <li>
+            <a class="text-decoration-none d-inline-block" routerLink="/main" [fragment]="item.fragment">
+              {{ item.label }}
+            </a>
+          </li>
+          }
         </ul>
-        <div class="d-grid d-sm-inline-block">
+
+        <div class="footer-cta-card rounded-4 p-3">
+          <div class="small fw-semibold text-white mb-1">Need a Custom Invite?</div>
+          <p class="footer-cta-copy mb-3">Fast support Mon – Sun via WhatsApp</p>
           <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer"
-            class="btn btn-brand-whatsapp rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center justify-content-center gap-2">
-            <i class="fa-brands fa-whatsapp fs-5" aria-hidden="true"></i>
-            <span>Chat With Us on WhatsApp</span>
+            class="btn btn-brand-whatsapp btn-sm rounded-pill w-100 py-2 fw-semibold d-inline-flex align-items-center justify-content-center gap-2">
+            <i class="fa-brands fa-whatsapp fs-6" aria-hidden="true"></i>
+            <span>Chat on WhatsApp</span>
           </a>
         </div>
       </div>
     </div>
 
-    <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 pt-3 small text-center text-md-start">
+    <div
+      class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 pt-4 small text-center text-md-start">
       <span>© {{ currentYear }} DigitalInvitation. All rights reserved.</span>
       <span>1080p HD Video Invites • Interactive PDF E-Cards • Worldwide WhatsApp Delivery</span>
     </div>

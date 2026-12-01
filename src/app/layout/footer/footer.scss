@@ -1,41 +1,72 @@
 .site-footer {
-  background: linear-gradient(180deg, #250b18 0%, #16070f 100%);
+  padding: clamp(3.75rem, 6vw, 5.25rem) 0 2rem;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(190, 24, 93, 0.22), transparent 38%),
+    radial-gradient(circle at 12% 88%, rgba(229, 185, 92, 0.14), transparent 36%),
+    linear-gradient(180deg, #2a0c1b 0%, #16060e 100%);
   color: #e5dce1;
-  font-size: 14px;
-  border-top: 1px solid rgba(212, 160, 67, 0.25);
+  font-size: 0.9rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, #be185d 25%, #e5b95c 50%, #be185d 75%, transparent 100%);
+  }
 }
 
 .brand-mark {
-  width: 40px;
-  height: 30px;
+  width: 44px;
+  height: 33px;
 }
 
 .brand-script {
-  font-size: 30px;
+  font-size: 32px;
   color: #e5b95c;
   margin-left: -2px;
   line-height: 0.9;
 }
 
 .footer-about {
-  color: #bfa9b4;
+  color: #cbb5c0;
   max-width: 340px;
+}
+
+.footer-pill {
+  font-size: 0.75rem;
+  color: #f3d08a;
+  background: rgba(229, 185, 92, 0.1);
+  border: 1px solid rgba(229, 185, 92, 0.28);
 }
 
 .footer-heading {
   color: #f3d08a;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid rgba(229, 185, 92, 0.22);
 }
 
 .footer-links a {
-  color: #d6c5ce;
-  transition: color 0.15s ease;
+  color: #dfd0d8;
+  transition: color 0.18s ease, transform 0.18s ease;
 
   &:hover {
     color: #f3d08a;
+    transform: translateX(4px);
   }
 }
 
+.footer-cta-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(229, 185, 92, 0.22);
+}
+
+.footer-cta-copy {
+  font-size: 0.78rem;
+  color: #c2aab6;
+}
+
 .footer-bottom {
-  color: #9e8794;
+  color: #a88f9c;
+  border-top: 1px solid rgba(229, 185, 92, 0.18);
 }

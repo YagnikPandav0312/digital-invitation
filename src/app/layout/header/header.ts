@@ -32,7 +32,7 @@ export class Header {
     { label: 'Festive & Corporate', slug: 'festive-corporate', link: '/other' },
   ];
 
-  readonly whatsappUrl = buildWhatsAppUrl('Hello MyPrachar Invitation');
+  readonly whatsappUrl = buildWhatsAppUrl('Hello Digital Invitation');
 
   readonly isOtherOpen = signal(false);
   readonly isMobileMenuOpen = signal(false);

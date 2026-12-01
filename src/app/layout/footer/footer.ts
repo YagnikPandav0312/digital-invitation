@@ -12,19 +12,27 @@ export class Footer {
   readonly currentYear = new Date().getFullYear();
 
   readonly categoryLinks = [
-    { label: 'Wedding Invitations', slug: 'wedding' },
-    { label: 'Birthday Invitations', slug: 'birthday' },
-    { label: 'Baby Shower / Godh Bharai', slug: 'baby-shower' },
-    { label: 'Engagement & Ring Ceremony', slug: 'engagement' },
-    { label: 'Save The Date Reels', slug: 'save-the-date' },
+    { label: 'Wedding Invitation', link: '/wedding' },
+    { label: 'Birthday Invitation', link: '/birthday' },
+    { label: 'Baby Shower', link: '/baby-shower' },
+    { label: 'Engagement', link: '/engagement' },
+    { label: 'Other Ceremonies', link: '/other' },
   ];
 
   readonly ceremonyLinks = [
-    { label: 'Housewarming / Vastu', slug: 'housewarming' },
-    { label: 'Anniversary Jubilee', slug: 'anniversary' },
-    { label: 'Naming Ceremony', slug: 'naming-ceremony' },
-    { label: 'Festive & Corporate', slug: 'festive-corporate' },
+    { label: 'Housewarming & Vastu', link: '/other' },
+    { label: 'Anniversary Jubilee', link: '/other' },
+    { label: 'Naming Ceremony', link: '/other' },
+    { label: 'Festive & Corporate', link: '/other' },
   ];
+
+  readonly supportLinks = [
+    { label: 'Signature Gallery', fragment: 'catalog' },
+    { label: 'How It Works', fragment: 'how-it-works' },
+    { label: 'FAQs & Turnaround', fragment: 'faq' },
+  ];
+
+  readonly highlights = ['24h Delivery', '4K & 1080p HD', 'No Watermark'];
 
   readonly whatsappUrl = buildWhatsAppUrl(
     'Hello DigitalInvitation! I want to inquire about an invite.'

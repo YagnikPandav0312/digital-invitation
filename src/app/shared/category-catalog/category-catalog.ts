@@ -97,14 +97,14 @@ export class CategoryCatalog {
         bg: `linear-gradient(165deg, ${bgTo}, ${bgFrom})`,
       },
       {
-        label: 'Languages',
+        label: 'Format',
         eyebrow: item.format,
         headline: item.languages.join(' • '),
         caption: item.durationOrPages,
         bg: `linear-gradient(145deg, ${bgFrom}, ${bgTo})`,
       },
       {
-        label: 'Included',
+        label: 'Specs',
         eyebrow: '24-Hour Delivery',
         headline: item.deliverables[0] ?? 'WhatsApp Ready',
         caption: item.deliverables[1] ?? item.format,
