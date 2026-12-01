@@ -101,44 +101,44 @@
           <app-ornate-heading [title]="group.label" level="h3" />
         </div>
 
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 g-md-4">
+        <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-2 g-sm-3 g-md-4">
           @for (item of group.visibleItems; track item.id) {
           <div class="col">
-            <article class="card invite-card h-100 rounded-4 p-2 p-sm-3 bg-white shadow-sm d-flex flex-column">
+            <article class="card invite-card h-100">
               <div
-                class="invite-thumb rounded-3 position-relative d-flex flex-column justify-content-between p-3 overflow-hidden"
+                class="invite-thumb position-relative d-flex flex-column justify-content-between overflow-hidden"
                 [style.background]="'linear-gradient(155deg, ' + item.palette.bgFrom + ', ' + item.palette.bgTo + ')'"
                 [style.color]="item.palette.text" (click)="openCategoryCard(group.slug, item)">
                 <div class="thumb-arch-border position-absolute" [style.borderColor]="item.palette.accent + '55'"></div>
 
                 <div class="position-relative z-1">
                   @if (item.badge) {
-                  <span class="badge rounded-pill highlight-badge px-3 py-2">{{ item.badge }}</span>
+                  <span class="badge rounded-pill highlight-badge px-2 py-1">{{ item.badge }}</span>
                   }
                 </div>
 
-                <div class="thumb-artwork text-center px-2 py-3 my-auto position-relative z-1">
+                <div class="text-center my-auto px-1 position-relative z-1">
                   <span class="art-eyebrow d-block text-uppercase fw-bold mb-1" [style.color]="item.palette.accent">
                     {{ item.sampleHeadline }}
                   </span>
-                  <h4 class="font-script fs-2 lh-1 mb-1">{{ item.sampleCoupleOrHost }}</h4>
-                  <p class="small opacity-75 mb-0">{{ item.sampleDate }}</p>
+                  <h4 class="font-script lh-1 mb-1">{{ item.sampleCoupleOrHost }}</h4>
+                  <p class="opacity-75 mb-0">{{ item.sampleDate }}</p>
                 </div>
               </div>
 
-              <div class="pt-3 px-1 pb-1 d-flex flex-column flex-grow-1">
-                <h4 class="invite-card-title font-display fw-bold mb-3" (click)="openCategoryCard(group.slug, item)">
+              <div class="card-body d-flex flex-column px-1 pt-2 pb-1 pt-sm-3">
+                <h4 class="invite-card-title font-display fw-bold mb-2 mb-sm-3" (click)="openCategoryCard(group.slug, item)">
                   {{ item.title }}
                 </h4>
 
-                <div class="mt-auto d-flex align-items-center justify-content-between gap-2">
-                  <div class="d-flex align-items-baseline gap-2">
-                    <span class="fs-5 fw-bold text-dark">₹{{ item.price }}</span>
-                    <span class="small text-muted text-decoration-line-through">₹{{ item.originalPrice }}</span>
+                <div class="mt-auto d-flex align-items-center justify-content-between gap-1 flex-wrap">
+                  <div class="d-flex align-items-baseline gap-1">
+                    <span class="invite-price fw-bold text-dark">₹{{ item.price }}</span>
+                    <span class="invite-original-price text-muted text-decoration-line-through">₹{{ item.originalPrice }}</span>
                   </div>
 
                   <a [href]="getShareUrl(item)" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-sm btn-share-outline rounded-2 px-2 py-1 fw-medium d-inline-flex align-items-center gap-1 flex-shrink-0">
+                    class="btn btn-sm btn-share-outline fw-medium d-inline-flex align-items-center gap-1 flex-shrink-0">
                     <i class="fa-solid fa-share" aria-hidden="true"></i>
                     <span>Share</span>
                   </a>

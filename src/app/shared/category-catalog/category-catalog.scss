@@ -49,42 +49,70 @@
 }
 
 .detail-spotlight-card {
-  border-color: rgba(212, 160, 67, 0.45) !important;
+  border-color: rgba(212, 160, 67, 0.35) !important;
+}
+
+.detail-thumbs-rail {
+  @media (min-width: 576px) {
+    border-right: 3px solid #22c55e;
+    padding-right: 0.75rem;
+  }
+}
+
+.detail-thumb-btn {
+  width: 68px;
+  height: 92px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+
+  &.is-active {
+    border-color: #22c55e !important;
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.22);
+  }
+}
+
+.detail-thumb-eyebrow {
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+}
+
+.detail-stage {
+  background: linear-gradient(180deg, #e5e7eb 0%, #18181b 100%);
 }
 
 .detail-poster {
-  min-height: 330px;
+  max-width: 280px;
+  aspect-ratio: 3 / 4;
 }
 
 .detail-duration-badge {
   background: rgba(17, 24, 39, 0.58);
 }
 
-.detail-meta-label {
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  color: var(--brand-primary-mid);
+.detail-stage-bar {
+  background: rgba(0, 0, 0, 0.45);
+  font-size: 0.78rem;
 }
 
-.detail-theme-box {
-  background: var(--surface-silk);
-  border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--brand-primary);
+.btn-detail-order {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  border: none;
+  color: #ffffff;
+
+  &:hover {
+    filter: brightness(1.06);
+    color: #ffffff;
+  }
 }
 
-.detail-feature-item {
+.btn-detail-share {
+  color: #d97706;
+  border: 1px solid #d97706;
   background: #ffffff;
-  border: 1px solid var(--border-subtle);
-  color: var(--ink-900);
-}
 
-.detail-feature-check {
-  width: 20px;
-  height: 20px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  background: var(--brand-blush-soft);
-  color: var(--brand-primary);
+  &:hover {
+    background: #d97706;
+    color: #ffffff;
+  }
 }
 
 .invite-card.is-selected-card {

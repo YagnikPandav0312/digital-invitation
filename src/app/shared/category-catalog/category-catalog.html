@@ -31,83 +31,113 @@
 
     <!-- Selected Card Details -->
     @if (selectedCard(); as item) {
+    @let activeSlide = previewSlides()[activeSlideIndex()] ?? previewSlides()[0];
     <div class="card detail-spotlight-card rounded-4 border p-3 p-md-4 mb-5 bg-white shadow-sm position-relative">
       <button type="button" class="btn-close position-absolute top-0 end-0 m-3 z-2" aria-label="Close card details"
         (click)="clearSelectedCard()"></button>
 
-      <div class="row g-4 align-items-stretch">
-        <div class="col-12 col-md-4">
-          <div
-            class="detail-poster rounded-3 position-relative d-flex flex-column justify-content-between p-3 text-center h-100"
-            [style.background]="'linear-gradient(155deg, ' + item.palette.bgFrom + ', ' + item.palette.bgTo + ')'"
-            [style.color]="item.palette.text">
-            <div class="thumb-arch-border position-absolute" [style.borderColor]="item.palette.accent + '66'"></div>
-
-            <div class="d-flex justify-content-between align-items-center gap-2 position-relative z-1">
-              <span class="badge rounded-pill detail-duration-badge">{{ item.durationOrPages }}</span>
-              @if (item.badge) {
-              <span class="badge rounded-pill highlight-badge px-3 py-2">{{ item.badge }}</span>
+      <div class="row g-4 align-items-start">
+        <div class="col-12 col-lg-6">
+          <div class="d-flex flex-column-reverse flex-sm-row gap-3 align-items-stretch">
+            <!-- Thumbnail Gallery Strip -->
+            <div class="detail-thumbs-rail d-flex flex-sm-column gap-2 justify-content-between justify-content-sm-start">
+              @for (slide of previewSlides(); track slide.label; let idx = $index) {
+              <button type="button"
+                class="detail-thumb-btn p-1 rounded-3 bg-white border flex-shrink-0"
+                [class.is-active]="activeSlideIndex() === idx"
+                [attr.aria-label]="'Preview ' + slide.label"
+                (click)="selectSlide(idx)">
+                <span class="detail-thumb-preview rounded-2 d-flex flex-column justify-content-center text-center p-1 h-100 w-100"
+                  [style.background]="slide.bg" [style.color]="item.palette.text">
+                  <small class="detail-thumb-eyebrow text-uppercase fw-bold" [style.color]="item.palette.accent">
+                    {{ slide.label }}
+                  </small>
+                  <span class="font-script lh-1 text-truncate w-100">{{ slide.headline }}</span>
+                </span>
+              </button>
               }
             </div>
 
-            <div class="position-relative z-1 py-4 my-auto">
-              <span class="art-eyebrow d-block text-uppercase fw-bold mb-1" [style.color]="item.palette.accent">
-                {{ item.sampleHeadline }}
-              </span>
-              <h2 class="font-script display-5 lh-1 mb-2">{{ item.sampleCoupleOrHost }}</h2>
-              <p class="small opacity-75 mb-0">{{ item.sampleDate }}</p>
-            </div>
+            <!-- Main Preview Stage -->
+            <div class="detail-stage flex-grow-1 rounded-3 p-3 p-sm-4 d-flex flex-column align-items-center justify-content-between">
+              <div
+                class="detail-poster rounded-3 position-relative d-flex flex-column justify-content-between p-3 text-center w-100 shadow"
+                [style.background]="activeSlide.bg"
+                [style.color]="item.palette.text">
+                <div class="thumb-arch-border position-absolute" [style.borderColor]="item.palette.accent + '66'"></div>
 
-            <small class="opacity-75 position-relative z-1">{{ item.format }}</small>
+                <div class="d-flex justify-content-between align-items-center gap-2 position-relative z-1">
+                  <span class="badge rounded-pill detail-duration-badge">{{ activeSlide.label }}</span>
+                  @if (item.badge) {
+                  <span class="badge rounded-pill highlight-badge px-2 py-1">{{ item.badge }}</span>
+                  }
+                </div>
+
+                <div class="position-relative z-1 py-4 my-auto px-2">
+                  <span class="art-eyebrow d-block text-uppercase fw-bold mb-2" [style.color]="item.palette.accent">
+                    {{ activeSlide.eyebrow }}
+                  </span>
+                  <h2 class="font-script display-5 lh-sm mb-2">{{ activeSlide.headline }}</h2>
+                  <p class="small opacity-75 mb-0">{{ activeSlide.caption }}</p>
+                </div>
+
+                <small class="opacity-75 position-relative z-1">{{ item.format }}</small>
+              </div>
+
+              <div class="detail-stage-bar w-100 d-flex align-items-center justify-content-between gap-2 mt-3 px-2 py-1 rounded-2 text-white small">
+                <span class="d-inline-flex align-items-center gap-2">
+                  <i class="fa-solid fa-play" aria-hidden="true"></i>
+                  <span>{{ item.durationOrPages }}</span>
+                </span>
+                <span class="opacity-75">{{ activeSlideIndex() + 1 }} / {{ previewSlides().length }}</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="col-12 col-md-8 d-flex flex-column">
-          <span class="small fw-bold brand-text-primary pe-4">{{ item.categoryLabel }} • {{ item.format }}</span>
-          <h2 class="font-display fw-bold h3 mt-1 mb-2 pe-4">{{ item.title }}</h2>
-
-          <div class="detail-theme-box rounded-3 p-3 mb-3" [style.borderLeftColor]="item.palette.accent">
-            <span class="d-block text-uppercase fw-bold detail-meta-label mb-1">
-              {{ item.themeStyle }}
-            </span>
-            <p class="small text-secondary mb-0 lh-base">{{ item.description }}</p>
-          </div>
+        <div class="col-12 col-lg-6 d-flex flex-column">
+          <h2 class="font-display fw-bold h3 mb-2 pe-4">{{ item.title }}</h2>
 
           <div class="d-flex align-items-baseline gap-2 mb-3">
-            <span class="fs-3 fw-bold text-dark">₹{{ item.price }}</span>
-            <span class="small text-muted text-decoration-line-through">₹{{ item.originalPrice }}</span>
+            <span class="fs-2 fw-bold text-dark">₹{{ item.price }}</span>
+            <span class="fs-5 text-muted text-decoration-line-through">₹{{ item.originalPrice }}</span>
           </div>
 
-          <div class="mb-4">
-            <span class="d-block text-uppercase fw-bold detail-meta-label mb-2">Included Features</span>
-            <div class="row row-cols-1 row-cols-sm-2 g-2">
-              @for (del of item.deliverables; track del) {
-              <div class="col">
-                <div class="detail-feature-item rounded-3 px-3 py-2 d-flex align-items-center gap-2 h-100 small">
-                  <span class="detail-feature-check rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0"
-                    aria-hidden="true">✓</span>
-                  <span class="lh-sm">{{ del }}</span>
-                </div>
-              </div>
-              }
-            </div>
-          </div>
+          <a [href]="getOrderUrl(item)" target="_blank" rel="noopener noreferrer"
+            class="btn btn-brand-whatsapp rounded-pill w-100 py-2 mb-2 fw-semibold d-inline-flex align-items-center justify-content-center gap-2">
+            <i class="fa-brands fa-whatsapp fs-5" aria-hidden="true"></i>
+            <span>Order On Whatsapp</span>
+          </a>
 
-          <div class="row g-2 mt-auto">
-            <div class="col-12 col-sm-6">
+          <div class="row g-2 mb-4">
+            <div class="col-6">
               <a [href]="getOrderUrl(item)" target="_blank" rel="noopener noreferrer"
-                class="btn btn-brand-primary rounded-pill w-100 py-2 fw-semibold">
-                Order Now →
+                class="btn btn-detail-order rounded-pill w-100 py-2 fw-semibold">
+                Order Now
               </a>
             </div>
-            <div class="col-12 col-sm-6">
+            <div class="col-6">
               <a [href]="getShareUrl(item)" target="_blank" rel="noopener noreferrer"
-                class="btn btn-brand-whatsapp rounded-pill w-100 py-2 fw-semibold d-inline-flex align-items-center justify-content-center gap-2">
-                <i class="fa-brands fa-whatsapp fs-5" aria-hidden="true"></i>
-                <span>Share on WhatsApp</span>
+                class="btn btn-detail-share rounded-pill w-100 py-2 fw-semibold d-inline-flex align-items-center justify-content-center gap-2">
+                <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+                <span>Share</span>
               </a>
             </div>
           </div>
+
+          <h3 class="h6 fw-bold text-dark mb-2">
+            💌 {{ item.title }} in {{ item.languages.join(', ') }} with {{ item.themeStyle }}
+          </h3>
+          <p class="small text-secondary mb-3 lh-base">{{ item.description }}</p>
+
+          <div class="fw-bold small text-dark mb-2">Features ✨</div>
+          <ul class="small text-secondary mb-0 ps-3 d-grid gap-1">
+            <li>{{ item.format }} — {{ item.durationOrPages }}</li>
+            @for (del of item.deliverables; track del) {
+            <li>{{ del }}</li>
+            }
+            <li>Languages: {{ item.languages.join(', ') }}</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -125,45 +155,45 @@
 
     <!-- Category Cards Grid -->
     @if (visibleTemplates().length > 0) {
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 g-md-4">
+    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-2 g-sm-3 g-md-4">
       @for (item of visibleTemplates(); track item.id) {
       <div class="col">
-        <article class="card invite-card h-100 rounded-4 p-2 p-sm-3 bg-white shadow-sm d-flex flex-column"
+        <article class="card invite-card h-100"
           [class.is-selected-card]="selectedCard()?.id === item.id">
           <div
-            class="invite-thumb rounded-3 position-relative d-flex flex-column justify-content-between p-3 overflow-hidden"
+            class="invite-thumb position-relative d-flex flex-column justify-content-between overflow-hidden"
             [style.background]="'linear-gradient(155deg, ' + item.palette.bgFrom + ', ' + item.palette.bgTo + ')'"
             [style.color]="item.palette.text" (click)="selectCard(item)">
             <div class="thumb-arch-border position-absolute" [style.borderColor]="item.palette.accent + '55'"></div>
 
             <div class="position-relative z-1">
               @if (item.badge) {
-              <span class="badge rounded-pill highlight-badge px-3 py-2">{{ item.badge }}</span>
+              <span class="badge rounded-pill highlight-badge px-2 py-1">{{ item.badge }}</span>
               }
             </div>
 
-            <div class="thumb-artwork text-center px-2 py-3 my-auto position-relative z-1">
+            <div class="text-center my-auto px-1 position-relative z-1">
               <span class="art-eyebrow d-block text-uppercase fw-bold mb-1" [style.color]="item.palette.accent">
                 {{ item.sampleHeadline }}
               </span>
-              <h3 class="font-script fs-2 lh-1 mb-1">{{ item.sampleCoupleOrHost }}</h3>
-              <p class="small opacity-75 mb-0">{{ item.sampleDate }}</p>
+              <h3 class="font-script lh-1 mb-1">{{ item.sampleCoupleOrHost }}</h3>
+              <p class="opacity-75 mb-0">{{ item.sampleDate }}</p>
             </div>
           </div>
 
-          <div class="pt-3 px-1 pb-1 d-flex flex-column flex-grow-1">
-            <h3 class="invite-card-title font-display fw-bold mb-3" (click)="selectCard(item)">
+          <div class="card-body d-flex flex-column px-1 pt-2 pb-1 pt-sm-3">
+            <h3 class="invite-card-title font-display fw-bold mb-2 mb-sm-3" (click)="selectCard(item)">
               {{ item.title }}
             </h3>
 
-            <div class="mt-auto d-flex align-items-center justify-content-between gap-2">
-              <div class="d-flex align-items-baseline gap-2">
-                <span class="fs-5 fw-bold text-dark">₹{{ item.price }}</span>
-                <span class="small text-muted text-decoration-line-through">₹{{ item.originalPrice }}</span>
+            <div class="mt-auto d-flex align-items-center justify-content-between gap-1 flex-wrap">
+              <div class="d-flex align-items-baseline gap-1">
+                <span class="invite-price fw-bold text-dark">₹{{ item.price }}</span>
+                <span class="invite-original-price text-muted text-decoration-line-through">₹{{ item.originalPrice }}</span>
               </div>
 
               <a [href]="getShareUrl(item)" target="_blank" rel="noopener noreferrer"
-                class="btn btn-sm btn-share-outline rounded-2 px-2 py-1 fw-medium d-inline-flex align-items-center gap-1 flex-shrink-0"
+                class="btn btn-sm btn-share-outline fw-medium d-inline-flex align-items-center gap-1 flex-shrink-0"
                 (click)="$event.stopPropagation()">
                 <i class="fa-solid fa-share" aria-hidden="true"></i>
                 <span>Share</span>
